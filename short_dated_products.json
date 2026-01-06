@@ -1,0 +1,515 @@
+{
+    "lastUpdated": "2025-12-31",
+    "description": "Short-Dated FX Products - Reporting Treatment by Jurisdiction",
+    "productDefinitions": {
+        "TOM_NEXT": {
+            "name": "Tom-Next (Tomorrow-Next) Swap",
+            "description": "Overnight FX swap rolling position from T+1 to T+2 (tomorrow to next day)",
+            "settlementDates": {
+                "nearLeg": "T+1 (tomorrow)",
+                "farLeg": "T+2 (spot date)"
+            },
+            "purpose": "Avoid physical settlement, maintain position overnight",
+            "example": "Trader holds EUR/USD position, executes tom-next to roll from tomorrow to spot date"
+        },
+        "OVERNIGHT_SWAP": {
+            "name": "Overnight (O/N) Swap",
+            "description": "FX swap settling today and reversing tomorrow",
+            "settlementDates": {
+                "nearLeg": "T+0 (today)",
+                "farLeg": "T+1 (tomorrow)"
+            },
+            "purpose": "Overnight funding, position management",
+            "example": "Bank needs USD overnight, swaps EUR for USD today, reverses tomorrow"
+        },
+        "SHORT_DATED_FORWARD": {
+            "name": "Short-Dated Forward (Broken Date)",
+            "description": "FX forward with non-standard settlement date before standard spot (T+2)",
+            "settlementDates": {
+                "typical": "T+0, T+1, or other date < T+2"
+            },
+            "purpose": "Hedge specific cash flow timing",
+            "example": "Company needs EUR in 1 day (T+1), not standard 2-day spot"
+        },
+        "SHORT_DATED_SWAP_SCENARIO1": {
+            "name": "Short-Dated Swap - One Leg After Spot",
+            "description": "FX swap where near leg settles before T+2, far leg settles after T+2",
+            "settlementDates": {
+                "nearLeg": "< T+2 (e.g., T+0, T+1)",
+                "farLeg": "> T+2 (e.g., T+7, T+30)"
+            },
+            "classification": "Near leg may be spot, far leg is forward",
+            "example": "Swap settling T+1 and T+7"
+        },
+        "SHORT_DATED_SWAP_SCENARIO2": {
+            "name": "Short-Dated Swap - Both Legs Before Spot",
+            "description": "FX swap where both legs settle before standard T+2 spot date",
+            "settlementDates": {
+                "nearLeg": "< T+2 (e.g., T+0)",
+                "farLeg": "< T+2 (e.g., T+1)"
+            },
+            "classification": "Both legs may qualify as spot",
+            "example": "Overnight swap (T+0 to T+1)"
+        },
+        "SHORT_DATED_SWAP_SCENARIO3": {
+            "name": "Short-Dated Swap - Both Legs After Spot (Standard)",
+            "description": "Standard FX swap where both legs settle after T+2",
+            "settlementDates": {
+                "nearLeg": "> T+2 (e.g., T+7)",
+                "farLeg": "> T+2 (e.g., T+30)"
+            },
+            "classification": "Both legs are forwards - standard reportable swap",
+            "example": "1-week vs 1-month swap"
+        },
+        "NDF_SWAP": {
+            "name": "NDF Swap (Non-Deliverable Swap)",
+            "description": "Swap of two NDF contracts with different maturities, cash-settled",
+            "settlementDates": {
+                "nearLeg": "Variable (cash-settled NDF)",
+                "farLeg": "Variable (cash-settled NDF)"
+            },
+            "purpose": "Manage exposure to restricted currencies without physical delivery",
+            "example": "Swap 3-month CNY NDF for 6-month CNY NDF"
+        }
+    },
+    "reportingByJurisdiction": {
+        "CFTC": {
+            "jurisdiction": "United States - CFTC",
+            "treatments": {
+                "FX_SPOT": {
+                    "reportable": "NOT REPORTABLE",
+                    "classification": "Bona fide spot",
+                    "notes": "FX spot transactions settling within T+2 are excluded from the swap definition."
+                },
+                "TOM_NEXT": {
+                    "reportable": "GENERALLY NOT REPORTABLE (April 2025 Guidance)",
+                    "classification": "Packaged Spot Transactions",
+                    "conditions": [
+                        "Executed, confirmed, and settled as individual bona fide spot transactions",
+                        "Each leg settles within T+2 spot window",
+                        "Not structured as single swap contract"
+                    ],
+                    "exemptions": "Exempt from most swap regulations (clearing, margin, SD registration, Part 43 public reporting)",
+                    "stillRequired": "Certain trade reporting requirements, business conduct standards, anti-evasion authority",
+                    "reference": "CFTC April 2025 Guidance on Packaged FX Spot Transactions"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "GENERALLY NOT REPORTABLE (April 2025 Guidance)",
+                    "classification": "Packaged Spot Transactions (if both legs < T+2)",
+                    "notes": "Same treatment as tom-next if structured as independent spot transactions"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT DATE",
+                    "scenarios": {
+                        "settlesWithinT2": "NOT REPORTABLE (bona fide spot)",
+                        "settlesBeyondT2": "REPORTABLE (FX forward)"
+                    },
+                    "notes": "T+2 or less = spot exemption applies"
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORTABLE (far leg is forward)",
+                    "classification": "FX Swap (near leg spot, far leg forward)",
+                    "notes": "Far leg > T+2 makes this a reportable swap under Part 45"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "GENERALLY NOT REPORTABLE (both legs spot)",
+                    "classification": "Packaged Spot Transactions (if both < T+2)",
+                    "notes": "April 2025 guidance: If structured as independent spots, exempt"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "classification": "Standard FX Swap",
+                    "notes": "Both legs > T+2 = standard reportable swap"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "Swap (cash-settled derivatives)",
+                    "reportingRequirements": "Part 43 (real-time public) + Part 45 (SDR regulatory)",
+                    "notes": "NDFs are swaps regardless of maturity; NDF swaps fully reportable"
+                }
+            }
+        },
+        "ESMA": {
+            "jurisdiction": "European Union - ESMA/EMIR",
+            "treatments": {
+                "FX_SPOT": {
+                    "reportable": "NOT REPORTABLE",
+                    "classification": "FX Spot (T+2 window)",
+                    "notes": "FX spot transactions are not subject to EMIR reporting obligations."
+                },
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON STRUCTURE",
+                    "scenarios": {
+                        "singleContract": "Report as one FX Swap",
+                        "twoForwards": "Report each leg separately (if both > T+2)",
+                        "spotPlusFarward": "Report only far leg (if near leg ≤ T+2, far leg > T+2)",
+                        "bothSpot": "NOT REPORTABLE (if both legs ≤ T+2)"
+                    },
+                    "spotDefinition": "Generally T+2 for major pairs, but varies by jurisdiction (some use T+7 threshold)",
+                    "reference": "ESMA Q&A on FX Swaps, EMIR Refit"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "GENERALLY NOT REPORTABLE",
+                    "classification": "Both legs are spot (T+0 to T+1, both < T+2)",
+                    "notes": "FX spot transactions not subject to EMIR obligations"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT",
+                    "scenarios": {
+                        "settlesT2orLess": "NOT REPORTABLE (FX spot)",
+                        "settlesT2toT7": "AMBIGUOUS (check counterparty jurisdiction interpretation)",
+                        "settlesBeyondT7": "REPORTABLE (FX forward)"
+                    },
+                    "notes": "EU lacks clear definition; T+2 generally spot, > T+7 generally forward"
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORT FAR LEG ONLY (if near ≤ T+2, far > T+2)",
+                    "classification": "Near leg = spot (exempt), Far leg = forward (reportable)",
+                    "notes": "ESMA Q&A: If near leg is spot, only far leg reported"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "NOT REPORTABLE (both legs spot)",
+                    "classification": "Both legs ≤ T+2 = both spot",
+                    "notes": "No EMIR reporting if both legs are spot transactions"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "classification": "Standard FX Swap (report as single instrument or two forwards)",
+                    "notes": "Both legs > T+2 = reportable under EMIR"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC Derivative",
+                    "reportingRequirements": "EMIR reporting to Trade Repository, potential clearing obligation (ESMA consultation)",
+                    "notes": "NDFs subject to EMIR; NDF swaps fully reportable, may require initial margin"
+                }
+            }
+        },
+        "HKMA": {
+            "jurisdiction": "Hong Kong - HKMA",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON STRUCTURE",
+                    "classification": "If structured as FX swap with legs > T+2, reportable",
+                    "notes": "Physically-settled FX swaps reportable (margin exempt)"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "LIKELY NOT REPORTABLE",
+                    "classification": "Both legs within spot window (T+2)",
+                    "notes": "Spot FX (T+2 physical delivery) generally exempt"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT",
+                    "scenarios": {
+                        "settlesT2orLess": "NOT REPORTABLE (spot)",
+                        "settlesBeyondT2": "REPORTABLE (forward)"
+                    }
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORTABLE",
+                    "notes": "If far leg > T+2, treated as FX swap"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "NOT REPORTABLE",
+                    "notes": "Both legs spot (< T+2)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Standard FX swap reporting"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC Derivative (mandatory since Phase 1 for NDFs)",
+                    "reportingRequirements": "T+2 reporting to HKTR, ISO 20022 XML (Sept 2025 Rewrite)",
+                    "notes": "NDFs explicitly covered; NDF swaps reportable"
+                }
+            }
+        },
+        "ASIC": {
+            "jurisdiction": "Australia - ASIC",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON STRUCTURE",
+                    "classification": "Report as two separate legs with Package Identifier",
+                    "notes": "If both legs < T+3, may qualify as spot (exempt)"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "NOT REPORTABLE",
+                    "classification": "FX spot (< T+3)",
+                    "notes": "Corporations Regulations exempt FX < T+3"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT",
+                    "scenarios": {
+                        "settlesT3orLess": "NOT REPORTABLE (spot)",
+                        "settlesBeyondT3": "REPORTABLE (forward)"
+                    },
+                    "notes": "Australia uses T+3 threshold (not T+2)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORT FAR LEG (if > T+3)",
+                    "notes": "Near leg spot (exempt), far leg forward (reportable)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "NOT REPORTABLE",
+                    "notes": "Both legs < T+3 = spot"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Report as two legs with Package Identifier"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC Derivative",
+                    "reportingRequirements": "T+2 reporting, ISO 20022 XML, lifecycle reporting",
+                    "notes": "NDFs explicitly covered; NDF swaps reportable"
+                }
+            }
+        },
+        "MAS": {
+            "jurisdiction": "Singapore - MAS",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON STRUCTURE",
+                    "classification": "If both legs < T+2 physical delivery, NOT reportable (spot)",
+                    "notes": "FX swaps reported as two contracts with FX Swap Link ID"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "NOT REPORTABLE",
+                    "classification": "Spot FX (T+2 actual delivery exempt)"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT",
+                    "scenarios": {
+                        "settlesT2orLessPhysical": "NOT REPORTABLE (spot)",
+                        "settlesBeyondT2": "REPORTABLE (forward)"
+                    }
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORT FAR LEG",
+                    "notes": "Near leg spot (exempt), far leg forward (reportable)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "NOT REPORTABLE",
+                    "notes": "Both legs spot"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Report as two contracts with FX Swap Link ID"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "Specified Derivatives Contract",
+                    "reportingRequirements": "T+2 reporting, ISO 20022 XML, UTI/UPI mandatory",
+                    "notes": "NDFs explicitly covered"
+                }
+            }
+        },
+        "OSC": {
+            "jurisdiction": "Canada - OSC/CSA",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON STRUCTURE",
+                    "classification": "If intent to deliver within T+2, NOT reportable (spot)"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "NOT REPORTABLE",
+                    "classification": "Spot FX (intent to deliver T+2)"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON INTENT",
+                    "scenarios": {
+                        "intentToDeliverT2": "NOT REPORTABLE (spot)",
+                        "noIntentOrBeyondT2": "REPORTABLE (forward)"
+                    }
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORT FAR LEG",
+                    "notes": "Near leg spot (exempt), far leg forward (reportable)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "NOT REPORTABLE",
+                    "notes": "Both legs spot"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Single-sided reporting (hierarchy determines)"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC Derivative",
+                    "reportingRequirements": "Single-sided reporting, UTI/UPI (July 2025 Rewrite)",
+                    "notes": "NDFs reportable since Oct 2014"
+                }
+            }
+        },
+        "JFSA": {
+            "jurisdiction": "Japan - JFSA",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "DEPENDS ON PHYSICAL SETTLEMENT",
+                    "classification": "Physically-settled FX swaps may be exempt",
+                    "notes": "Verify with JFSA guidance for specific exemptions"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "LIKELY EXEMPT",
+                    "classification": "Physically-settled FX spot"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "DEPENDS ON SETTLEMENT",
+                    "scenarios": {
+                        "physicallySettledSpot": "EXEMPT",
+                        "cashSettledOrForward": "REPORTABLE"
+                    }
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORTABLE (if far leg is derivative)",
+                    "notes": "Dual-sided reporting"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "LIKELY EXEMPT",
+                    "notes": "Both legs physically-settled spot"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Dual-sided, T+1 daily, 139 fields"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC FX Derivative",
+                    "reportingRequirements": "T+1 daily, dual-sided, 139 fields, ISO 20022 XML",
+                    "notes": "All OTC FX derivatives covered"
+                }
+            }
+        },
+        "FINMA": {
+            "jurisdiction": "Switzerland - FINMA/FMIA",
+            "treatments": {
+                "TOM_NEXT": {
+                    "reportable": "REPORTABLE (but margin exempt)",
+                    "classification": "Physically-settled FX swap",
+                    "notes": "Reporting required, margin exemption only"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "REPORTABLE (but margin exempt)",
+                    "classification": "Physically-settled FX swap",
+                    "notes": "One-sided reporting (cascade determines)"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "REPORTABLE (if derivative)",
+                    "classification": "FX forward (margin exempt if physically-settled)"
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORTABLE",
+                    "notes": "One-sided reporting, T+1 deadline"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "REPORTABLE (but margin exempt)",
+                    "notes": "Physically-settled FX swaps reportable"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE",
+                    "notes": "Standard FX swap reporting"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE",
+                    "classification": "OTC Derivative",
+                    "reportingRequirements": "T+1 one-sided reporting, daily valuation (non-small counterparties)",
+                    "notes": "NDFs fully reportable"
+                }
+            }
+        },
+        "BOI": {
+            "jurisdiction": "Israel - Bank of Israel",
+            "treatments": {
+                "FX_SPOT": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "classification": "FX Spot (ILS involved)",
+                    "notes": "UNIQUE: Israel requires reporting for even spot FX transactions if ILS is part of the pair."
+                },
+                "TOM_NEXT": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "classification": "FX swap involving ILS",
+                    "notes": "UNIQUE: Israel reports even spot FX if ILS involved"
+                },
+                "OVERNIGHT_SWAP": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "classification": "FX spot/swap involving ILS",
+                    "notes": "Israel reports FX spots - unique among jurisdictions"
+                },
+                "SHORT_DATED_FORWARD": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "classification": "FX forward involving ILS"
+                },
+                "SHORT_DATED_SWAP_SCENARIO1": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "notes": "T+1 daily + monthly reporting"
+                },
+                "SHORT_DATED_SWAP_SCENARIO2": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "notes": "Even spot transactions reported if ILS involved"
+                },
+                "SHORT_DATED_SWAP_SCENARIO3": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "notes": "Standard reporting if ILS involved"
+                },
+                "NDF_SWAP": {
+                    "reportable": "REPORTABLE (if ILS-denominated)",
+                    "classification": "FX derivative involving ILS",
+                    "reportingRequirements": "T+1 daily + monthly, USD $15M threshold",
+                    "notes": "NDFs reportable if ILS is one currency"
+                }
+            }
+        }
+    },
+    "keyTakeaways": {
+        "spotDefinitionVariance": {
+            "summary": "Spot FX definition varies by jurisdiction",
+            "thresholds": {
+                "CFTC": "T+2 or less (bona fide spot)",
+                "ESMA": "T+2 generally, but T+2 to T+7 ambiguous",
+                "HKMA": "T+2 physical delivery",
+                "ASIC": "T+3 or less (unique threshold)",
+                "MAS": "T+2 actual delivery",
+                "OSC": "Intent to deliver within T+2",
+                "JFSA": "Physically-settled spot (verify guidance)",
+                "FINMA": "Generally exempt from margin, not reporting",
+                "Israel": "REPORTS EVEN SPOTS if ILS-denominated"
+            }
+        },
+        "tomNextTreatment": {
+            "summary": "Tom-next swaps have divergent treatment",
+            "CFTC": "NOT reportable (April 2025: packaged spots)",
+            "EMIR": "NOT reportable if both legs ≤ T+2 (both spot)",
+            "mostOthers": "Depends on structure and settlement dates"
+        },
+        "ndfSwaps": {
+            "summary": "NDF swaps are REPORTABLE in ALL jurisdictions",
+            "reasoning": "Cash-settled derivatives, not physical FX",
+            "notes": "No spot exemption applies to NDFs"
+        },
+        "shortDatedSwapScenarios": {
+            "scenario1": "One leg after spot - Report far leg (or both if structured as swap)",
+            "scenario2": "Both legs before spot - Generally NOT reportable (both spot)",
+            "scenario3": "Both legs after spot - REPORTABLE (standard swap)"
+        }
+    },
+    "practicalGuidance": {
+        "determiningReportability": [
+            "1. Identify settlement dates: When does each leg settle?",
+            "2. Compare to spot threshold: Is it T+0, T+1, T+2, T+3, or beyond?",
+            "3. Check jurisdiction: Different thresholds (ASIC uses T+3, others T+2)",
+            "4. Determine structure: Single swap contract or package of independent transactions?",
+            "5. Physical vs cash settlement: Physically-settled may have exemptions (margin, not reporting)",
+            "6. Check for ILS: If Israel jurisdiction and ILS involved, ALWAYS reportable (even spots)",
+            "7. NDF check: If cash-settled (NDF), ALWAYS reportable regardless of maturity"
+        ],
+        "commonPitfalls": [
+            "Assuming all tom-next swaps are exempt (only true for CFTC post-April 2025 and EMIR if both legs spot)",
+            "Forgetting ASIC uses T+3 threshold (not T+2 like most jurisdictions)",
+            "Not recognizing Israel reports FX spots if ILS-denominated",
+            "Treating NDF swaps like physically-settled swaps (NDFs ALWAYS reportable)",
+            "Assuming margin exemption = reporting exemption (FINMA, HKMA: margin exempt but still reportable)"
+        ]
+    }
+}

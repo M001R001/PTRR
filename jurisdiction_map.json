@@ -1,0 +1,138 @@
+{
+    "jurisdictions": {
+        "CFTC": {
+            "name": "CFTC (United States)",
+            "regulator": "Commodity Futures Trading Commission",
+            "countries": [
+                "United States"
+            ],
+            "color": "#1e40af",
+            "coordinates": {
+                "lat": 38.9072,
+                "lng": -77.0369
+            }
+        },
+        "ESMA": {
+            "name": "ESMA (European Union)",
+            "regulator": "European Securities and Markets Authority",
+            "countries": [
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Czech Republic",
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Hungary",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Poland",
+                "Portugal",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden"
+            ],
+            "color": "#0891b2",
+            "coordinates": {
+                "lat": 48.8566,
+                "lng": 2.3522
+            }
+        },
+        "HKMA": {
+            "name": "HKMA (Hong Kong)",
+            "regulator": "Hong Kong Monetary Authority",
+            "countries": [
+                "Hong Kong"
+            ],
+            "color": "#059669",
+            "coordinates": {
+                "lat": 22.3193,
+                "lng": 114.1694
+            }
+        },
+        "ASIC": {
+            "name": "ASIC (Australia)",
+            "regulator": "Australian Securities and Investments Commission",
+            "countries": [
+                "Australia"
+            ],
+            "color": "#dc2626",
+            "coordinates": {
+                "lat": -35.2809,
+                "lng": 149.1300
+            }
+        },
+        "MAS": {
+            "name": "MAS (Singapore)",
+            "regulator": "Monetary Authority of Singapore",
+            "countries": [
+                "Singapore"
+            ],
+            "color": "#7c3aed",
+            "coordinates": {
+                "lat": 1.3521,
+                "lng": 103.8198
+            }
+        },
+        "JFSA": {
+            "name": "JFSA (Japan)",
+            "regulator": "Japan Financial Services Agency",
+            "countries": [
+                "Japan"
+            ],
+            "color": "#ea580c",
+            "coordinates": {
+                "lat": 35.6762,
+                "lng": 139.6503
+            }
+        },
+        "OSC": {
+            "name": "OSC (Canada)",
+            "regulator": "Ontario Securities Commission / CSA",
+            "countries": [
+                "Canada"
+            ],
+            "color": "#be123c",
+            "coordinates": {
+                "lat": 45.4215,
+                "lng": -75.6972
+            }
+        },
+        "FINMA": {
+            "name": "FINMA (Switzerland)",
+            "regulator": "Swiss Financial Market Supervisory Authority",
+            "countries": [
+                "Switzerland"
+            ],
+            "color": "#0d9488",
+            "coordinates": {
+                "lat": 46.9480,
+                "lng": 7.4474
+            }
+        },
+        "BOI": {
+            "name": "BOI (Israel)",
+            "regulator": "Bank of Israel",
+            "countries": [
+                "Israel"
+            ],
+            "color": "#4338ca",
+            "coordinates": {
+                "lat": 31.7683,
+                "lng": 35.2137
+            }
+        }
+    }
+}

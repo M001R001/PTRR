@@ -1,0 +1,618 @@
+{
+    "lastUpdated": "2025-12-31",
+    "version": "2.0 - With Reportable Attributes",
+    "commonDataElements": {
+        "description": "CPMI-IOSCO harmonized Critical Data Elements (CDEs) - Global standard",
+        "categories": {
+            "counterpartyData": [
+                {
+                    "field": "Reporting Counterparty ID",
+                    "format": "LEI (20 alphanumeric)",
+                    "standard": "ISO 17442",
+                    "example": "549300VBWWV6BYQOWM67",
+                    "required": true
+                },
+                {
+                    "field": "Other Counterparty ID",
+                    "format": "LEI (20 alphanumeric)",
+                    "standard": "ISO 17442",
+                    "example": "213800WAVVOPS85N2205",
+                    "required": true
+                },
+                {
+                    "field": "Counterparty Side",
+                    "format": "Enum: BUYER | SELLER",
+                    "example": "BUYER",
+                    "required": true
+                }
+            ],
+            "transactionIdentification": [
+                {
+                    "field": "Unique Transaction Identifier (UTI)",
+                    "format": "Alphanumeric (max 52 chars)",
+                    "standard": "CPMI-IOSCO UTI Guidance",
+                    "example": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                    "required": true,
+                    "notes": "Replaces USI in CFTC, mandatory globally"
+                },
+                {
+                    "field": "Unique Product Identifier (UPI)",
+                    "format": "12 alphanumeric",
+                    "standard": "CPMI-IOSCO UPI Guidance / ANNA DSB",
+                    "example": "4A9876543210",
+                    "required": true,
+                    "notes": "Identifies product type"
+                },
+                {
+                    "field": "Prior UTI",
+                    "format": "Alphanumeric (max 52 chars)",
+                    "example": "O9876543210ZYXWVUTSRQ9876543210ZYXWVUTSRQ98765432",
+                    "required": false,
+                    "notes": "For lifecycle events (amendments, novations)"
+                }
+            ],
+            "transactionDetails": [
+                {
+                    "field": "Execution Timestamp",
+                    "format": "ISO 8601 (UTC)",
+                    "standard": "ISO 8601",
+                    "example": "2025-12-31T14:53:28Z",
+                    "required": true
+                },
+                {
+                    "field": "Effective Date",
+                    "format": "ISO 8601 Date",
+                    "standard": "ISO 8601",
+                    "example": "2026-01-02",
+                    "required": true
+                },
+                {
+                    "field": "Maturity Date",
+                    "format": "ISO 8601 Date",
+                    "standard": "ISO 8601",
+                    "example": "2027-01-02",
+                    "required": true
+                },
+                {
+                    "field": "Notional Amount",
+                    "format": "Decimal (2 decimals)",
+                    "example": "1000000.00",
+                    "required": true
+                },
+                {
+                    "field": "Notional Currency",
+                    "format": "ISO 4217 (3-letter code)",
+                    "standard": "ISO 4217",
+                    "example": "USD",
+                    "required": true
+                },
+                {
+                    "field": "Price / Rate",
+                    "format": "Decimal (up to 11 decimals for FX)",
+                    "example": "1.08500000000",
+                    "required": true,
+                    "notes": "Exchange rate for FX products"
+                }
+            ],
+            "productClassification": [
+                {
+                    "field": "Asset Class",
+                    "format": "Enum per CPMI-IOSCO",
+                    "example": "Foreign Exchange",
+                    "required": true,
+                    "allowedValues": [
+                        "Interest Rate",
+                        "Foreign Exchange",
+                        "Credit",
+                        "Equity",
+                        "Commodity"
+                    ]
+                },
+                {
+                    "field": "Product Type",
+                    "format": "Taxonomy per jurisdiction",
+                    "example": "Forward",
+                    "required": true,
+                    "notes": "FX Forward, FX Swap, NDF, etc."
+                },
+                {
+                    "field": "Underlying Currency Pair",
+                    "format": "ISO 4217 / ISO 4217",
+                    "standard": "ISO 4217",
+                    "example": "USD/EUR",
+                    "required": true,
+                    "notes": "For FX derivatives"
+                }
+            ],
+            "valuationData": [
+                {
+                    "field": "Valuation Amount",
+                    "format": "Decimal",
+                    "example": "15000.50",
+                    "required": "Varies by jurisdiction",
+                    "notes": "Mark-to-market value"
+                },
+                {
+                    "field": "Valuation Currency",
+                    "format": "ISO 4217",
+                    "standard": "ISO 4217",
+                    "example": "USD",
+                    "required": "Varies by jurisdiction"
+                },
+                {
+                    "field": "Valuation Timestamp",
+                    "format": "ISO 8601 (UTC)",
+                    "standard": "ISO 8601",
+                    "example": "2025-12-31T23:59:59Z",
+                    "required": "Varies by jurisdiction"
+                }
+            ],
+            "collateralData": [
+                {
+                    "field": "Collateralization",
+                    "format": "Enum: UNCOLLATERALIZED | PARTIALLY_COLLATERALIZED | ONE_WAY_COLLATERALIZED | FULLY_COLLATERALIZED",
+                    "example": "FULLY_COLLATERALIZED",
+                    "required": "Varies by jurisdiction"
+                },
+                {
+                    "field": "Initial Margin Posted",
+                    "format": "Decimal",
+                    "example": "50000.00",
+                    "required": false,
+                    "notes": "Required for uncleared swaps (CFTC, ESMA)"
+                },
+                {
+                    "field": "Variation Margin Posted",
+                    "format": "Decimal",
+                    "example": "2500.00",
+                    "required": false
+                }
+            ]
+        }
+    },
+    "jurisdictionSpecificFields": {
+        "CFTC": {
+            "totalFields": 177,
+            "framework": "Part 45 Appendix 1 + Part 43",
+            "uniqueFields": [
+                {
+                    "field": "Swap Category",
+                    "format": "Enum",
+                    "example": "Foreign Exchange:Forward:Cash",
+                    "required": true,
+                    "notes": "Hierarchical classification"
+                },
+                {
+                    "field": "Cleared",
+                    "format": "Boolean",
+                    "example": "false",
+                    "required": true
+                },
+                {
+                    "field": "Clearing Exception or Exemption",
+                    "format": "Enum",
+                    "example": "END_USER_EXCEPTION",
+                    "required": "If not cleared"
+                },
+                {
+                    "field": "Block Trade Election",
+                    "format": "Boolean",
+                    "example": "false",
+                    "required": true,
+                    "notes": "Part 43 specific"
+                },
+                {
+                    "field": "Execution Venue",
+                    "format": "Enum: SEF | DCM | OFF_FACILITY",
+                    "example": "OFF_FACILITY",
+                    "required": true
+                },
+                {
+                    "field": "Day Count Convention",
+                    "format": "Enum per ISDA",
+                    "example": "ACT/360",
+                    "required": true
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingCounterparty": "549300VBWWV6BYQOWM67",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "assetClass": "Foreign Exchange",
+                "productType": "Forward",
+                "underlyingCurrencyPair": "USD/EUR",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "USD",
+                "price": "1.08500000000",
+                "cleared": false,
+                "executionVenue": "OFF_FACILITY"
+            }
+        },
+        "ESMA": {
+            "totalFields": 65,
+            "framework": "MiFIR RTS 22 Annex I Table 2",
+            "uniqueFields": [
+                {
+                    "field": "Trading Venue Transaction Identification Code (TVTIC)",
+                    "format": "Alphanumeric (max 52 chars)",
+                    "example": "XLON20251231123456789",
+                    "required": "If traded on venue",
+                    "notes": "Venue-assigned ID"
+                },
+                {
+                    "field": "Executing Entity ID",
+                    "format": "LEI",
+                    "standard": "ISO 17442",
+                    "example": "549300VBWWV6BYQOWM67",
+                    "required": true
+                },
+                {
+                    "field": "Investment Decision Within Firm",
+                    "format": "LEI or National ID",
+                    "example": "NIDN-GB-123456789",
+                    "required": true,
+                    "notes": "Person/algo making decision"
+                },
+                {
+                    "field": "Execution Within Firm",
+                    "format": "LEI or National ID",
+                    "example": "NIDN-GB-987654321",
+                    "required": true
+                },
+                {
+                    "field": "Waiver Indicator",
+                    "format": "Enum: RFPT | NLIQ | OILQ | PRIC | SIZE",
+                    "example": "NLIQ",
+                    "required": "If applicable"
+                },
+                {
+                    "field": "Short Selling Indicator",
+                    "format": "Enum: SESH | SSEX | SELL",
+                    "example": "SELL",
+                    "required": true
+                },
+                {
+                    "field": "Commodity Derivative Indicator",
+                    "format": "Enum: C1 | C2 | C3 | C4 | N",
+                    "example": "N",
+                    "required": true
+                }
+            ],
+            "sampleReport": {
+                "reportStatus": "NEWT",
+                "transactionReferenceNumber": "TR20251231-001",
+                "TVTIC": "XLON20251231123456789",
+                "executingEntity": "549300VBWWV6BYQOWM67",
+                "buyerID": "213800WAVVOPS85N2205",
+                "sellerID": "549300VBWWV6BYQOWM67",
+                "tradingDateTime": "2025-12-31T14:53:28Z",
+                "tradingCapacity": "DEAL",
+                "quantity": "1000000.00",
+                "quantityCurrency": "USD",
+                "price": "1.08500000000",
+                "venue": "XLON",
+                "instrumentIdentificationCode": "4A9876543210"
+            }
+        },
+        "HKMA": {
+            "totalFields": "Expanded CDEs (Sept 2025 Rewrite)",
+            "framework": "HKTR Reporting - ISO 20022 XML",
+            "uniqueFields": [
+                {
+                    "field": "Reporting Entity Type",
+                    "format": "Enum: AI | AMB | LC | RCH",
+                    "example": "AI",
+                    "required": true,
+                    "notes": "Authorized Institution, Approved Money Broker, Licensed Corporation, Recognized Clearing House"
+                },
+                {
+                    "field": "Counterparty Classification",
+                    "format": "Enum: FC | NFC",
+                    "example": "FC",
+                    "required": true,
+                    "notes": "Financial Counterparty or Non-Financial Counterparty"
+                },
+                {
+                    "field": "Direction",
+                    "format": "Enum: BUY | SELL",
+                    "example": "BUY",
+                    "required": true
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingEntity": "549300VBWWV6BYQOWM67",
+                "reportingEntityType": "AI",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "counterpartyClassification": "FC",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "USD",
+                "underlyingCurrencyPair": "USD/HKD"
+            }
+        },
+        "ASIC": {
+            "totalFields": "ISO 20022 XML Schema",
+            "framework": "Derivative Transaction Rules (Reporting) 2024",
+            "uniqueFields": [
+                {
+                    "field": "Counterparty Nature",
+                    "format": "Enum: F | N",
+                    "example": "F",
+                    "required": true,
+                    "notes": "Financial or Non-Financial"
+                },
+                {
+                    "field": "Reporting Obligation",
+                    "format": "Enum: R | C",
+                    "example": "R",
+                    "required": true,
+                    "notes": "Reporting entity or Counterparty"
+                },
+                {
+                    "field": "Nexus Derivative",
+                    "format": "Boolean",
+                    "example": "true",
+                    "required": true,
+                    "notes": "Significant connection to Australian market"
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingCounterparty": "549300VBWWV6BYQOWM67",
+                "counterpartyNature": "F",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "AUD",
+                "nexusDerivative": true
+            }
+        },
+        "BOI": {
+            "totalFields": "Daily + Monthly Reports",
+            "framework": "Bank of Israel Order 5776-2016",
+            "uniqueFields": [
+                {
+                    "field": "Transaction Type",
+                    "format": "Enum: FX_SPOT | FX_FORWARD | FX_SWAP | FX_OPTION",
+                    "example": "FX_FORWARD",
+                    "required": true
+                },
+                {
+                    "field": "ILS Involvement",
+                    "format": "Boolean",
+                    "example": "true",
+                    "required": true,
+                    "notes": "Must involve ILS as one currency"
+                },
+                {
+                    "field": "Reporting Period",
+                    "format": "Enum: DAILY | MONTHLY",
+                    "example": "DAILY",
+                    "required": true
+                },
+                {
+                    "field": "Average Daily Volume (12M)",
+                    "format": "Decimal (USD)",
+                    "example": "20000000.00",
+                    "required": true,
+                    "notes": "Triggers reporting threshold"
+                }
+            ],
+            "sampleReport": {
+                "reportingEntity": "549300VBWWV6BYQOWM67",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "transactionType": "FX_FORWARD",
+                "executionDate": "2025-12-31",
+                "settlementDate": "2026-01-02",
+                "currencyPair": "USD/ILS",
+                "notionalAmount": "1000000.00",
+                "exchangeRate": "3.65000000000",
+                "reportingPeriod": "DAILY"
+            }
+        },
+        "MAS": {
+            "totalFields": "ISO 20022 XML + FX Swap Link ID",
+            "framework": "SF(RDC)R 2013 (Oct 2024 Update)",
+            "uniqueFields": [
+                {
+                    "field": "FX Swap Link ID",
+                    "format": "Alphanumeric (max 52 chars)",
+                    "example": "FXSWAP-2025-12-31-001",
+                    "required": "For FX Swaps only",
+                    "notes": "Links two legs of FX swap"
+                },
+                {
+                    "field": "Package Identifier",
+                    "format": "Alphanumeric (max 52 chars)",
+                    "example": "PKG-2025-12-31-001",
+                    "required": "For package trades",
+                    "notes": "Links related transactions"
+                },
+                {
+                    "field": "Reporting Entity Category",
+                    "format": "Enum: FIBO_TYPE1 | BANK | INSURANCE | OTHER",
+                    "example": "BANK",
+                    "required": true
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingEntity": "549300VBWWV6BYQOWM67",
+                "reportingEntityCategory": "BANK",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "SGD",
+                "fxSwapLinkID": "FXSWAP-2025-12-31-001"
+            }
+        },
+        "OSC": {
+            "totalFields": "Expanding with July 2025 Rewrite",
+            "framework": "OSC Rule 91-507 (Canada Rewrite)",
+            "uniqueFields": [
+                {
+                    "field": "Reporting Hierarchy",
+                    "format": "Enum: DERIVATIVES_DEALER | FINANCIAL_INSTITUTION | COUNTERPARTY",
+                    "example": "DERIVATIVES_DEALER",
+                    "required": true,
+                    "notes": "Determines reporting responsibility"
+                },
+                {
+                    "field": "Collateral Portfolio Code",
+                    "format": "Alphanumeric",
+                    "example": "COLL-PORT-001",
+                    "required": "Post-July 2025",
+                    "notes": "New collateral reporting requirement"
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingCounterparty": "549300VBWWV6BYQOWM67",
+                "reportingHierarchy": "DERIVATIVES_DEALER",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "CAD"
+            }
+        },
+        "JFSA": {
+            "totalFields": 139,
+            "framework": "JFSA Rewrite (April 2024) - ISO 20022 XML",
+            "uniqueFields": [
+                {
+                    "field": "Reporting Side",
+                    "format": "Enum: BOTH_SIDES",
+                    "example": "BOTH_SIDES",
+                    "required": true,
+                    "notes": "Dual-sided reporting mandatory"
+                },
+                {
+                    "field": "Trade Repository",
+                    "format": "Enum: DDRL | OTHER",
+                    "example": "DDRL",
+                    "required": true,
+                    "notes": "DTCC Derivatives Repository Japan"
+                },
+                {
+                    "field": "Entity Type",
+                    "format": "Enum: TYPE1_FIBO | BANK | INSURANCE | OTHER",
+                    "example": "TYPE1_FIBO",
+                    "required": true
+                }
+            ],
+            "sampleReport": {
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "UPI": "4A9876543210",
+                "reportingEntity": "549300VBWWV6BYQOWM67",
+                "entityType": "TYPE1_FIBO",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "reportingSide": "BOTH_SIDES",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "JPY",
+                "tradeRepository": "DDRL"
+            }
+        },
+        "FINMA": {
+            "totalFields": "FMIA Reporting Schema",
+            "framework": "Financial Market Infrastructure Act",
+            "uniqueFields": [
+                {
+                    "field": "Reporting Cascade Position",
+                    "format": "Enum: CCP | FC | NON_SMALL | SELLER",
+                    "example": "FC",
+                    "required": true,
+                    "notes": "Determines one-sided reporting responsibility"
+                },
+                {
+                    "field": "Counterparty Category",
+                    "format": "Enum: FC+ | FC- | NFC+ | NFC-",
+                    "example": "FC+",
+                    "required": true,
+                    "notes": "Financial/Non-Financial, Small/Non-Small"
+                },
+                {
+                    "field": "Valuation Frequency",
+                    "format": "Enum: DAILY | EXEMPT",
+                    "example": "DAILY",
+                    "required": true,
+                    "notes": "Daily for non-small counterparties"
+                }
+            ],
+            "sampleReport": {
+                "reportingEntity": "549300VBWWV6BYQOWM67",
+                "reportingCascadePosition": "FC",
+                "counterpartyCategory": "FC+",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "executionTimestamp": "2025-12-31T14:53:28Z",
+                "effectiveDate": "2026-01-02",
+                "maturityDate": "2027-01-02",
+                "notionalAmount": "1000000.00",
+                "notionalCurrency": "CHF",
+                "valuationFrequency": "DAILY"
+            }
+        }
+    },
+    "formatStandards": {
+        "LEI": {
+            "standard": "ISO 17442",
+            "format": "20 alphanumeric characters",
+            "example": "549300VBWWV6BYQOWM67",
+            "registry": "GLEIF (Global Legal Entity Identifier Foundation)"
+        },
+        "UTI": {
+            "standard": "CPMI-IOSCO UTI Guidance",
+            "format": "Max 52 alphanumeric characters",
+            "structure": "Namespace (1 char) + Identifier (up to 51 chars)",
+            "example": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678"
+        },
+        "UPI": {
+            "standard": "CPMI-IOSCO UPI Guidance / ANNA DSB",
+            "format": "12 alphanumeric characters",
+            "example": "4A9876543210",
+            "registry": "ANNA DSB (Derivatives Service Bureau)"
+        },
+        "ISO8601": {
+            "standard": "ISO 8601",
+            "dateFormat": "YYYY-MM-DD",
+            "dateTimeFormat": "YYYY-MM-DDTHH:MM:SSZ (UTC)",
+            "exampleDate": "2025-12-31",
+            "exampleDateTime": "2025-12-31T14:53:28Z"
+        },
+        "ISO4217": {
+            "standard": "ISO 4217",
+            "format": "3-letter currency code",
+            "examples": [
+                "USD",
+                "EUR",
+                "GBP",
+                "JPY",
+                "CHF",
+                "CAD",
+                "AUD",
+                "HKD",
+                "SGD",
+                "ILS"
+            ]
+        }
+    }
+}

@@ -1,0 +1,326 @@
+{
+    "lastUpdated": "2025-12-31",
+    "description": "Reporting Responsibility - Who Reports What Trade",
+    "reportingSides": {
+        "DUAL_SIDED": {
+            "description": "Both counterparties must report the same transaction",
+            "jurisdictions": [
+                "EMIR",
+                "JFSA"
+            ],
+            "advantage": "Redundancy, data validation through pairing",
+            "challenge": "Potential mismatches between counterparty reports",
+            "reconciliation": "Trade repositories pair reports using UTI"
+        },
+        "SINGLE_SIDED": {
+            "description": "Only one counterparty reports (determined by hierarchy)",
+            "jurisdictions": [
+                "CFTC",
+                "ASIC",
+                "MAS",
+                "OSC",
+                "FINMA"
+            ],
+            "advantage": "Reduced reporting burden, fewer mismatches",
+            "challenge": "Determining correct reporting party",
+            "hierarchy": "Defined by regulation (varies by jurisdiction)"
+        },
+        "HYBRID": {
+            "description": "Mix of dual and single-sided depending on scenario",
+            "jurisdictions": [
+                "Israel (daily + monthly)",
+                "HKMA"
+            ],
+            "notes": "May vary based on entity type or transaction characteristics"
+        }
+    },
+    "reportingHierarchies": {
+        "CFTC": {
+            "jurisdiction": "United States - CFTC",
+            "reportingSide": "SINGLE-SIDED",
+            "hierarchy": [
+                "1. Swap Dealer (SD) or Major Swap Participant (MSP) - if one party is SD/MSP, they report",
+                "2. If both are SD/MSP, or neither is SD/MSP:",
+                "   a) For swaps executed on SEF/DCM: SEF/DCM reports (Part 43 public)",
+                "   b) For off-facility swaps: Reporting counterparty determined by agreement or:",
+                "      - Financial entity reports (if one is financial, one is non-financial)",
+                "      - Seller reports (if both same type)",
+                "3. For cleared swaps: DCO (CCP) reports continuation data, clearing member reports creation data"
+            ],
+            "specialCases": {
+                "interAffiliate": "No-action relief available (non-SD/MSP affiliates, off-facility)",
+                "part43Public": "SEF/DCM reports public data; off-facility may have block trade election",
+                "part45Regulatory": "Reporting counterparty per hierarchy reports to SDR"
+            },
+            "reference": "CFTC Part 45.8, Part 43"
+        },
+        "ESMA": {
+            "jurisdiction": "European Union - ESMA/EMIR",
+            "reportingSide": "DUAL-SIDED",
+            "hierarchy": [
+                "BOTH counterparties must report to Trade Repository",
+                "Each counterparty reports their side of the transaction",
+                "Reports paired using UTI for reconciliation"
+            ],
+            "specialCases": {
+                "intraGroup": "Exemption available (NFC parent, same consolidation, notify authorities)",
+                "clearedTrades": "CCP reports continuation data, both counterparties report creation data",
+                "delegatedReporting": "Counterparty may delegate but remains responsible for accuracy"
+            },
+            "reference": "EMIR Article 9, EMIR REFIT"
+        },
+        "HKMA": {
+            "jurisdiction": "Hong Kong - HKMA",
+            "reportingSide": "TWO-SIDED (both report)",
+            "hierarchy": [
+                "Both counterparties report to HKTR",
+                "Reporting entities: AI, AMB, LC, RCH",
+                "Non-reporting entities: Counterparty's reporting entity reports on their behalf"
+            ],
+            "entityTypes": {
+                "AI": "Authorized Institution",
+                "AMB": "Approved Money Broker",
+                "LC": "Licensed Corporation",
+                "RCH": "Recognized Clearing House"
+            },
+            "specialCases": {
+                "nonReportingCounterparty": "Reporting entity reports on behalf of non-reporting counterparty"
+            },
+            "reference": "HKMA OTC Derivatives Reporting Rules"
+        },
+        "ASIC": {
+            "jurisdiction": "Australia - ASIC",
+            "reportingSide": "SINGLE-SIDED (with threshold exemptions)",
+            "hierarchy": [
+                "1. If one party is above AUD $5B threshold, other is below: Party above threshold reports",
+                "2. If both above threshold:",
+                "   a) Reporting entity (R) reports (vs Counterparty C)",
+                "   b) If both R or both C: Financial counterparty reports",
+                "   c) If both financial or both non-financial: Seller reports",
+                "3. For cleared trades: CCP reports if centrally cleared"
+            ],
+            "threshold": "AUD $5 billion gross notional position",
+            "specialCases": {
+                "belowThreshold": "Entity below $5B exempt if counterparty above threshold reports",
+                "nexusDerivative": "From Oct 2025, nexus derivative test determines Australian reporting obligation",
+                "nfcVsNfc": "Two small NFCs (NFC-) exempt"
+            },
+            "reference": "ASIC Derivative Transaction Rules (Reporting) 2024, RG 251"
+        },
+        "BOI": {
+            "jurisdiction": "Israel - Bank of Israel",
+            "reportingSide": "ENTITY-BASED (threshold-driven)",
+            "hierarchy": [
+                "Reporting entities: Non-Israeli residents, financial intermediaries (banks, portfolio managers, TASE members)",
+                "Threshold: USD $15 million average daily volume (12-month period, 250-day year)",
+                "If above threshold: Report daily (T+1) + monthly"
+            ],
+            "reportingTypes": {
+                "daily": "T+1 (next trading day after execution)",
+                "monthly": "End of month + 1 trading day"
+            },
+            "specialCases": {
+                "belowThreshold": "Not required to report",
+                "nonILS": "Only ILS-denominated FX derivatives reportable"
+            },
+            "reference": "Bank of Israel Order 5776-2016"
+        },
+        "MAS": {
+            "jurisdiction": "Singapore - MAS",
+            "reportingSide": "TWO-SIDED (with exemptions)",
+            "hierarchy": [
+                "Reporting entities: Specified financial institutions, significant derivatives holders",
+                "If both have reporting obligation: Both report",
+                "If only one has obligation: That party reports"
+            ],
+            "exemptions": {
+                "retailClients": "Derivatives with non-accredited/non-institutional investors exempt",
+                "exchangeTraded": "Exchange-traded derivatives exempt (exchange reports)"
+            },
+            "specialCases": {
+                "fxSwaps": "Report as two contracts linked by FX Swap Link ID"
+            },
+            "reference": "SF(RDC)R 2013, MAS Guidelines"
+        },
+        "OSC": {
+            "jurisdiction": "Canada - OSC/CSA",
+            "reportingSide": "SINGLE-SIDED",
+            "hierarchy": [
+                "1. Derivatives dealer reports (highest priority)",
+                "2. If no derivatives dealer: Financial institution reports",
+                "3. If neither: Counterparty as agreed or seller reports"
+            ],
+            "reportingHierarchyLevels": {
+                "level1": "Derivatives Dealer",
+                "level2": "Financial Institution (bank, insurance, pension fund)",
+                "level3": "Other counterparty (by agreement or seller)"
+            },
+            "specialCases": {
+                "julyRewrite": "July 25, 2025 rewrite updates hierarchy, adds collateral reporting"
+            },
+            "reference": "OSC Rule 91-507, CSA harmonized rules"
+        },
+        "JFSA": {
+            "jurisdiction": "Japan - JFSA",
+            "reportingSide": "DUAL-SIDED",
+            "hierarchy": [
+                "BOTH counterparties must report to trade repository (DDRL)",
+                "Reporting entities: Type 1 FIBOs, banks, insurance companies, specified entities",
+                "Each party reports their side"
+            ],
+            "specialCases": {
+                "tradeRepository": "Must report to DDRL (DTCC Japan) as of April 2024",
+                "dualSided": "Both sides report same transaction with same UTI"
+            },
+            "reference": "JFSA Derivatives Reporting Rules (April 2024 Rewrite)"
+        },
+        "FINMA": {
+            "jurisdiction": "Switzerland - FINMA/FMIA",
+            "reportingSide": "ONE-SIDED (reporting cascade)",
+            "hierarchy": [
+                "1. CCP reports (if centrally cleared)",
+                "2. If not cleared and FC vs NFC: Financial Counterparty (FC) reports",
+                "3. If both FC or both NFC:",
+                "   a) Non-small counterparty reports (FC+ or NFC+ vs FC- or NFC-)",
+                "   b) If both same size: Seller reports (unless otherwise agreed)"
+            ],
+            "counterpartyClassification": {
+                "FC+": "Financial Counterparty (non-small)",
+                "FC-": "Financial Counterparty (small)",
+                "NFC+": "Non-Financial Counterparty (non-small)",
+                "NFC-": "Non-Financial Counterparty (small)"
+            },
+            "exemptions": {
+                "nfcVsNfc": "NFC- vs NFC- transactions exempt from reporting"
+            },
+            "reference": "FMIA, FINMA guidance"
+        }
+    },
+    "decisionTrees": {
+        "CFTC_ReportingDecision": {
+            "question1": "Is one party a Swap Dealer (SD) or Major Swap Participant (MSP)?",
+            "yes": "SD/MSP reports",
+            "no": "Go to question 2",
+            "question2": "Is the swap executed on SEF or DCM?",
+            "yes": "SEF/DCM reports Part 43 public data; reporting counterparty reports Part 45 to SDR",
+            "no": "Go to question 3",
+            "question3": "Is the swap cleared by a DCO?",
+            "yes": "DCO reports continuation data, clearing member reports creation data",
+            "no": "Go to question 4",
+            "question4": "Is one party a financial entity, the other non-financial?",
+            "yes": "Financial entity reports",
+            "no": "Seller reports (or as agreed)"
+        },
+        "EMIR_ReportingDecision": {
+            "question1": "Is this an intra-group transaction with NFC parent?",
+            "yes": "Check if exemption granted (notify authorities, wait 3 months)",
+            "exemptionGranted": "EXEMPT from reporting",
+            "exemptionNotGranted": "BOTH counterparties report",
+            "no": "BOTH counterparties report to Trade Repository"
+        },
+        "ASIC_ReportingDecision": {
+            "question1": "Is one party above AUD $5B threshold, other below?",
+            "yes": "Party above threshold reports",
+            "no": "Go to question 2",
+            "question2": "Are both parties above AUD $5B threshold?",
+            "yes": "Go to question 3",
+            "no": "Go to question 4",
+            "question3": "Who is the reporting entity (R) vs counterparty (C)?",
+            "reportingEntity": "Reporting entity reports",
+            "bothSame": "Financial counterparty reports; if both same type, seller reports",
+            "question4": "Are both parties below threshold and both NFC-?",
+            "yes": "EXEMPT",
+            "no": "Determine based on nexus derivative test (Oct 2025)"
+        },
+        "FINMA_ReportingCascade": {
+            "step1": "Is trade centrally cleared?",
+            "yes": "CCP reports",
+            "no": "Go to step 2",
+            "step2": "Is one party FC, the other NFC?",
+            "yes": "FC reports",
+            "no": "Go to step 3",
+            "step3": "Is one party non-small (FC+ or NFC+), the other small (FC- or NFC-)?",
+            "yes": "Non-small party reports",
+            "no": "Go to step 4",
+            "step4": "Are both parties NFC-?",
+            "yes": "EXEMPT",
+            "no": "Seller reports (unless otherwise agreed)"
+        }
+    },
+    "practicalExamples": {
+        "example1_CFTC": {
+            "scenario": "US bank (SD) trades FX swap with corporate client (non-SD)",
+            "counterparty1": "US Bank (Swap Dealer)",
+            "counterparty2": "Corporate Client",
+            "reportingParty": "US Bank (SD)",
+            "reasoning": "SD always reports when one party is SD/MSP"
+        },
+        "example2_EMIR": {
+            "scenario": "EU bank trades NDF with EU hedge fund",
+            "counterparty1": "EU Bank (FC)",
+            "counterparty2": "EU Hedge Fund (FC)",
+            "reportingParty": "BOTH",
+            "reasoning": "EMIR requires dual-sided reporting"
+        },
+        "example3_ASIC": {
+            "scenario": "Australian bank (above $5B) trades with small corporate (below $5B)",
+            "counterparty1": "Australian Bank (above threshold)",
+            "counterparty2": "Small Corporate (below threshold)",
+            "reportingParty": "Australian Bank",
+            "reasoning": "Party above threshold reports when other is below"
+        },
+        "example4_FINMA": {
+            "scenario": "Swiss FC+ trades with Swiss NFC-",
+            "counterparty1": "Swiss Bank (FC+)",
+            "counterparty2": "Small Swiss Corporate (NFC-)",
+            "reportingParty": "Swiss Bank (FC+)",
+            "reasoning": "Non-small counterparty reports (FC+ vs NFC-)"
+        },
+        "example5_Cleared": {
+            "scenario": "Cleared FX NDF through CCP",
+            "counterparty1": "Clearing Member A",
+            "counterparty2": "Clearing Member B",
+            "CCP": "Central Counterparty",
+            "reportingParty_EMIR": "CCP reports continuation data, both clearing members report creation data",
+            "reportingParty_CFTC": "DCO reports continuation data, clearing members report creation data",
+            "reasoning": "CCP/DCO handles valuation reporting for cleared trades"
+        }
+    },
+    "commonPitfalls": {
+        "incorrectReportingParty": [
+            "Assuming seller always reports (only true in some jurisdictions as fallback)",
+            "Not checking if one party is SD/MSP (CFTC hierarchy)",
+            "Forgetting dual-sided requirement (EMIR, JFSA)",
+            "Not applying threshold exemptions (ASIC $5B, Israel $15M)",
+            "Ignoring reporting cascade (FINMA: CCP → FC → Non-small → Seller)"
+        ],
+        "delegationMisunderstandings": [
+            "Thinking delegation removes responsibility (delegating party still responsible for accuracy)",
+            "Not coordinating UTI with delegate",
+            "Assuming EMIR safe harbour for delegated reporting (removed in 2024 rules)"
+        ],
+        "clearedTradeConfusion": [
+            "Not understanding CCP reports continuation data (valuations), clearing member reports creation data",
+            "Using clearing member LEI instead of CCP LEI for UTI generation",
+            "Forgetting both CCP and clearing member have reporting obligations"
+        ]
+    },
+    "keyTakeaways": {
+        "dualVsSingle": {
+            "dualSided": "EMIR, JFSA - both counterparties report",
+            "singleSided": "CFTC, ASIC, MAS, OSC, FINMA - hierarchy determines single reporting party",
+            "hybrid": "Israel (threshold-based), HKMA (entity-based)"
+        },
+        "hierarchyPriority": {
+            "CFTC": "SD/MSP → SEF/DCM → DCO → Financial entity → Seller",
+            "ASIC": "Above threshold → Reporting entity → Financial → Seller",
+            "OSC": "Derivatives dealer → Financial institution → Seller",
+            "FINMA": "CCP → FC → Non-small → Seller"
+        },
+        "thresholdExemptions": {
+            "ASIC": "Below AUD $5B exempt if counterparty above reports",
+            "Israel": "Below USD $15M average daily exempt",
+            "FINMA": "NFC- vs NFC- exempt"
+        }
+    }
+}

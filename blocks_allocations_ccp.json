@@ -1,0 +1,311 @@
+{
+    "lastUpdated": "2025-12-31",
+    "description": "Block Trades, Allocations, Execution Timestamps, and CCP Reporting",
+    "allocationIndicators": {
+        "description": "Allocation indicators show whether a trade is unallocated, pre-allocated, or post-allocated",
+        "CPMI_IOSCO_Standard": {
+            "fieldName": "Allocation Indicator",
+            "purpose": "Indicates allocation status of block trade",
+            "allowedValues": {
+                "PREA": {
+                    "name": "Pre-Allocated",
+                    "description": "Trade allocated to specific accounts BEFORE execution",
+                    "example": "Fund manager pre-allocates order to Fund A (60%) and Fund B (40%) before sending to broker",
+                    "reportingImplication": "Report at allocation level (multiple reports for each allocation)",
+                    "timestamp": "Execution timestamp same for all allocations"
+                },
+                "POST": {
+                    "name": "Post-Allocated",
+                    "description": "Block trade executed first, then allocated to accounts AFTER execution",
+                    "example": "Broker executes 10,000 lot block, then allocates 6,000 to Fund A, 4,000 to Fund B",
+                    "reportingImplication": "Report block trade first, then allocation details",
+                    "timestamp": "Execution timestamp for block, allocation timestamp for post-allocation"
+                },
+                "UNAL": {
+                    "name": "Unallocated",
+                    "description": "Trade not allocated to specific accounts (principal trade or pending allocation)",
+                    "example": "Dealer executes proprietary trade for own book",
+                    "reportingImplication": "Report as single trade, no allocation details",
+                    "timestamp": "Execution timestamp only"
+                }
+            }
+        },
+        "jurisdictionTreatment": {
+            "EMIR": {
+                "allocationReporting": "Both counterparties report; allocation details may be required",
+                "blockTrades": "Each resulting transaction from block must be reported",
+                "notes": "If block leads to multiple transactions, report each separately"
+            },
+            "MiFIR": {
+                "allocationReporting": "Report at block OR allocation level depending on confirmation",
+                "decision": "If counterparty confirms entire block → report block. If confirms each allocation → report allocations",
+                "postTradeTransparency": "Allocations NOT subject to post-trade transparency (only market-facing block)",
+                "notes": "Use 'INTC' code for client aggregate account linking internal allocations to market trades"
+            },
+            "CFTC": {
+                "allocationReporting": "Report allocated trades to SDR",
+                "blockTrades": "Block trade election indicator required for Part 43 public reporting",
+                "notes": "Allocation details captured in continuation data"
+            },
+            "ASIC": {
+                "allocationReporting": "Report allocated trades with lifecycle events",
+                "notes": "Lifecycle reporting (Oct 2024) captures allocation as modification"
+            },
+            "JFSA": {
+                "allocationReporting": "Report allocated trades",
+                "notes": "139 fields include allocation details"
+            }
+        }
+    },
+    "executionTimestamps": {
+        "description": "Critical timestamps in trade lifecycle",
+        "timestamps": {
+            "EXECUTION_TIMESTAMP": {
+                "definition": "Precise moment trade is executed/filled",
+                "granularity": {
+                    "MiFID_II": "Microsecond (μs) or nanosecond (ns) for high-frequency trading",
+                    "CFTC_CAT": "Millisecond (ms) minimum, nanosecond if system supports",
+                    "EMIR": "UTC timestamp to second, microsecond for HFT",
+                    "ASIC": "ISO 8601 UTC",
+                    "MAS": "ISO 8601 UTC",
+                    "JFSA": "ISO 8601 UTC"
+                },
+                "format": "ISO 8601: YYYY-MM-DDTHH:MM:SS.ssssssZ (UTC)",
+                "example": "2025-12-31T15:16:56.123456Z",
+                "purpose": "Regulatory compliance, market surveillance, best execution demonstration",
+                "critical": "Must match time captured by execution system"
+            },
+            "TRADE_TIMESTAMP": {
+                "definition": "Often synonymous with execution timestamp in reporting context",
+                "notes": "In reporting, 'trade timestamp' typically refers to execution timestamp, not just trade date"
+            },
+            "ALLOCATION_TIMESTAMP": {
+                "definition": "Time when post-allocation occurs",
+                "applicability": "POST-allocated trades only",
+                "example": "Block executed at 15:16:56, allocated at 15:45:30",
+                "notes": "Separate from execution timestamp for post-allocated trades"
+            },
+            "CLEARING_TIMESTAMP": {
+                "definition": "Time when trade is accepted by CCP for clearing",
+                "applicability": "Cleared derivatives",
+                "reportingRequirement": "ASIC requires reporting of clearing timestamp"
+            },
+            "REPORTING_TIMESTAMP": {
+                "definition": "Time when report is submitted to trade repository",
+                "generation": "Generated by trade repository upon receipt",
+                "purpose": "Audit trail for reporting timeliness"
+            }
+        },
+        "synchronization": {
+            "requirement": "All timestamps must be synchronized to UTC",
+            "clockSynchronization": "Trading systems must sync clocks to authoritative time source (e.g., GPS, NTP)",
+            "auditTrail": "Regulators require ability to reconstruct exact sequence of events"
+        }
+    },
+    "ccpReporting": {
+        "description": "Central Counterparty (CCP) role in cleared derivatives reporting",
+        "utiGeneration": {
+            "responsibility": "CCP generates UTI for cleared trades",
+            "format": "CCP LEI + unique identifier (up to 32 chars)",
+            "example": {
+                "CCP_LEI": "549300VBWWV6BYQOWM67",
+                "UTI": "549300VBWWV6BYQOWM671234567890ABCDEFGHIJ"
+            },
+            "process": [
+                "1. Clearing member submits trade to CCP",
+                "2. CCP accepts trade for clearing",
+                "3. CCP generates UTI using CCP's LEI as prefix",
+                "4. CCP reports to trade repository with CCP-generated UTI",
+                "5. Clearing member uses same UTI for their reporting"
+            ],
+            "notes": "CCP UTI ensures unique identification and pairing of cleared trades"
+        },
+        "reportingHierarchy": {
+            "EMIR": {
+                "clearedTrades": "CCP reports continuation data (valuations, lifecycle events)",
+                "clearingMembers": "Report creation data and may report continuation data",
+                "notes": "Both CCP and clearing members have reporting obligations"
+            },
+            "CFTC": {
+                "clearedTrades": "DCO (Derivatives Clearing Organization) reports continuation data",
+                "clearingMembers": "Report creation data (PET + confirmation)",
+                "notes": "DCO responsible for valuation reporting"
+            },
+            "ASIC": {
+                "clearedTrades": "CCP reports if centrally cleared",
+                "notes": "Clearing timestamp required in reporting"
+            },
+            "JFSA": {
+                "clearedTrades": "Dual-sided reporting (both CCP and clearing member)",
+                "notes": "CCP reports to DDRL (DTCC Japan)"
+            }
+        },
+        "ccpIdentification": {
+            "fieldName": "Central Counterparty LEI",
+            "format": "ISO 17442 LEI (20 alphanumeric)",
+            "example": "549300VBWWV6BYQOWM67",
+            "purpose": "Identify CCP in cleared trades",
+            "reportingRequirement": "Mandatory for cleared derivatives across all jurisdictions"
+        }
+    },
+    "blockTradeScenarios": {
+        "scenario1_PREA": {
+            "name": "Pre-Allocated Block Trade",
+            "description": "Fund manager pre-allocates order before execution",
+            "workflow": [
+                "1. Fund manager creates order: Buy 10,000 EUR/USD forward",
+                "2. Pre-allocates: Fund A (6,000), Fund B (4,000)",
+                "3. Sends to broker with pre-allocation instructions",
+                "4. Broker executes as single block at 1.0850",
+                "5. Execution timestamp: 2025-12-31T15:16:56.123456Z"
+            ],
+            "reporting": {
+                "MiFIR": "Report 2 transactions (Fund A: 6,000, Fund B: 4,000) with same execution timestamp",
+                "EMIR": "Report 2 derivative contracts with same execution timestamp",
+                "CFTC": "Report 2 swaps to SDR with allocation indicator PREA",
+                "allocationIndicator": "PREA"
+            },
+            "keyPoint": "All allocations share same execution timestamp"
+        },
+        "scenario2_POST": {
+            "name": "Post-Allocated Block Trade",
+            "description": "Broker executes block, then allocates to clients",
+            "workflow": [
+                "1. Broker receives order: Buy 10,000 EUR/USD forward",
+                "2. Executes block at 1.0850",
+                "3. Execution timestamp: 2025-12-31T15:16:56.123456Z",
+                "4. Post-allocates 30 minutes later: Fund A (6,000), Fund B (4,000)",
+                "5. Allocation timestamp: 2025-12-31T15:45:30.000000Z"
+            ],
+            "reporting": {
+                "MiFIR": "Report block trade first (10,000), then allocations if confirmed separately",
+                "EMIR": "Report 2 derivative contracts (Fund A, Fund B) with execution timestamp",
+                "CFTC": "Report block to SDR, then allocation details in continuation data",
+                "allocationIndicator": "POST"
+            },
+            "keyPoint": "Execution timestamp for block, allocation timestamp for post-allocation event"
+        },
+        "scenario3_UNAL": {
+            "name": "Unallocated Trade (Principal)",
+            "description": "Dealer executes proprietary trade",
+            "workflow": [
+                "1. Dealer executes FX swap for own book",
+                "2. Execution timestamp: 2025-12-31T15:16:56.123456Z",
+                "3. No allocation (principal trade)"
+            ],
+            "reporting": {
+                "MiFIR": "Report single transaction",
+                "EMIR": "Report single derivative contract",
+                "CFTC": "Report single swap to SDR",
+                "allocationIndicator": "UNAL"
+            },
+            "keyPoint": "No allocation details required"
+        },
+        "scenario4_ClearedBlock": {
+            "name": "Cleared Block Trade with CCP",
+            "description": "Block trade submitted to CCP for clearing",
+            "workflow": [
+                "1. Clearing member executes block: 10,000 EUR/USD NDF",
+                "2. Execution timestamp: 2025-12-31T15:16:56.123456Z",
+                "3. Submits to CCP for clearing",
+                "4. CCP accepts and generates UTI using CCP LEI",
+                "5. Clearing timestamp: 2025-12-31T15:17:02.000000Z",
+                "6. CCP UTI: 549300VBWWV6BYQOWM671234567890ABCDEFGHIJ"
+            ],
+            "reporting": {
+                "EMIR": "CCP reports continuation data, clearing member reports creation data",
+                "CFTC": "DCO reports valuations, clearing member reports PET",
+                "utiSource": "CCP-generated UTI",
+                "ccpLEI": "549300VBWWV6BYQOWM67"
+            },
+            "keyPoint": "CCP generates UTI, both CCP and clearing member report"
+        }
+    },
+    "practicalGuidance": {
+        "determiningAllocationIndicator": [
+            "1. Was allocation decided BEFORE execution? → PREA",
+            "2. Was trade executed as block, THEN allocated? → POST",
+            "3. Is trade unallocated (principal/proprietary)? → UNAL"
+        ],
+        "timestampBestPractices": [
+            "1. Synchronize all trading system clocks to UTC (GPS/NTP)",
+            "2. Capture execution timestamp at point of fill (not order entry)",
+            "3. Use microsecond/nanosecond granularity for HFT (MiFID II requirement)",
+            "4. Maintain audit trail of all timestamps (execution, allocation, clearing, reporting)",
+            "5. For post-allocated trades, capture separate allocation timestamp",
+            "6. Ensure execution timestamp matches internal system time (FINRA/CAT requirement)"
+        ],
+        "ccpReportingBestPractices": [
+            "1. Use CCP-generated UTI for all cleared trades",
+            "2. Include CCP LEI in all cleared derivative reports",
+            "3. Coordinate with CCP on reporting responsibilities (creation vs continuation data)",
+            "4. Report clearing timestamp where required (ASIC)",
+            "5. Ensure UTI pairing between clearing member and CCP reports"
+        ],
+        "blockTradeReporting": [
+            "1. MiFIR: Determine if reporting at block or allocation level (depends on confirmation)",
+            "2. EMIR: Report each resulting transaction from block separately",
+            "3. CFTC: Use block trade election indicator for Part 43 public reporting",
+            "4. For pre-allocated: All allocations share same execution timestamp",
+            "5. For post-allocated: Block has execution timestamp, allocations have allocation timestamp",
+            "6. Link related allocations using Package Identifier or similar field where supported"
+        ]
+    },
+    "commonPitfalls": {
+        "allocationErrors": [
+            "Reporting block trade without allocation details when allocations are confirmed separately",
+            "Using different execution timestamps for pre-allocated trades (should be identical)",
+            "Forgetting to report allocation timestamp for post-allocated trades",
+            "Not using allocation indicator field (PREA/POST/UNAL)"
+        ],
+        "timestampErrors": [
+            "Using order entry time instead of execution time",
+            "Insufficient granularity (using seconds when microseconds required for HFT)",
+            "Not synchronizing clocks to UTC",
+            "Mismatching timestamps between internal system and reported timestamp"
+        ],
+        "ccpErrors": [
+            "Using clearing member LEI instead of CCP LEI for UTI generation",
+            "Not coordinating UTI with CCP (using different UTI than CCP-generated)",
+            "Forgetting to report CCP LEI for cleared trades",
+            "Unclear division of reporting responsibility (creation vs continuation data)"
+        ]
+    },
+    "sampleReports": {
+        "preAllocatedBlock": {
+            "description": "Pre-allocated block trade (PREA)",
+            "allocation1": {
+                "allocationIndicator": "PREA",
+                "UTI": "O1234567890ABCDEFGHIJ1234567890ABCDEFGHIJ12345678",
+                "executionTimestamp": "2025-12-31T15:16:56.123456Z",
+                "reportingCounterparty": "549300VBWWV6BYQOWM67",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "beneficiary": "FUND_A_LEI_123456789012",
+                "notionalAmount": "6000000.00",
+                "notionalCurrency": "USD"
+            },
+            "allocation2": {
+                "allocationIndicator": "PREA",
+                "UTI": "O9876543210ZYXWVUTSRQ9876543210ZYXWVUTSRQ98765432",
+                "executionTimestamp": "2025-12-31T15:16:56.123456Z",
+                "reportingCounterparty": "549300VBWWV6BYQOWM67",
+                "otherCounterparty": "213800WAVVOPS85N2205",
+                "beneficiary": "FUND_B_LEI_987654321098",
+                "notionalAmount": "4000000.00",
+                "notionalCurrency": "USD"
+            }
+        },
+        "clearedTradeWithCCP": {
+            "description": "Cleared derivative with CCP-generated UTI",
+            "UTI": "549300VBWWV6BYQOWM671234567890ABCDEFGHIJ",
+            "utiPrefix": "CCP LEI (549300VBWWV6BYQOWM67)",
+            "executionTimestamp": "2025-12-31T15:16:56.123456Z",
+            "clearingTimestamp": "2025-12-31T15:17:02.000000Z",
+            "reportingCounterparty": "CLEARING_MEMBER_LEI",
+            "centralCounterparty": "549300VBWWV6BYQOWM67",
+            "cleared": true,
+            "notionalAmount": "10000000.00",
+            "notionalCurrency": "USD"
+        }
+    }
+}

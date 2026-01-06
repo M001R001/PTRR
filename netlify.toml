@@ -1,0 +1,14 @@
+# Netlify configuration for Post-Trade Reporting App
+
+[build]
+  # No build command needed - this is a static site
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build.environment]
+  # Optional: specify Node version if needed
+  NODE_VERSION = "18"

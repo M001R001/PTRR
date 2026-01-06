@@ -1,0 +1,349 @@
+{
+    "reportableEventsByJurisdiction": {
+        "CFTC": {
+            "jurisdiction": "United States - CFTC",
+            "events": [
+                {
+                    "event": "New Trade (Execution)",
+                    "reportingDeadline": "Part 43: As soon as technologically practicable (real-time), Part 45: T+1 by 9am CT",
+                    "requiredAction": "Report all economic terms, UTI, LEI, execution timestamp",
+                    "notes": "Part 43 is public dissemination, Part 45 is regulatory reporting to SDR"
+                },
+                {
+                    "event": "Modification (Amendment)",
+                    "reportingDeadline": "T+1 by 9am CT",
+                    "requiredAction": "Report modified fields with event type 'MODI', maintain original UTI",
+                    "notes": "Includes notional changes, rate resets, maturity extensions"
+                },
+                {
+                    "event": "Termination (Full or Partial)",
+                    "reportingDeadline": "T+1 by 9am CT",
+                    "requiredAction": "Report event type 'ETRM' (early termination) or 'PTRL' (partial termination)",
+                    "notes": "Include termination date, remaining notional if partial"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily by T+1",
+                    "requiredAction": "Report mark-to-market value, collateral posted/received",
+                    "notes": "Required for uncleared swaps under margin rules"
+                },
+                {
+                    "event": "Clearing",
+                    "reportingDeadline": "T+1 by 9am CT",
+                    "requiredAction": "Report clearing timestamp, CCP LEI, clearing member LEI",
+                    "notes": "Original bilateral swap is terminated, two new swaps created with CCP"
+                },
+                {
+                    "event": "Allocation",
+                    "reportingDeadline": "T+1 by 9am CT",
+                    "requiredAction": "Report allocation indicator, link to block trade via UTI",
+                    "notes": "Block trade and allocations reported separately with linkage"
+                },
+                {
+                    "event": "Compression",
+                    "reportingDeadline": "T+1 by 9am CT",
+                    "requiredAction": "Terminate old swaps, report new compressed swap",
+                    "notes": "Portfolio compression to reduce notional outstanding"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "As soon as technologically practicable",
+                    "requiredAction": "Report corrected data with event type 'EROR'",
+                    "notes": "Must correct errors promptly upon discovery"
+                }
+            ]
+        },
+        "ESMA": {
+            "jurisdiction": "European Union - ESMA/EMIR",
+            "events": [
+                {
+                    "event": "New Trade (Execution)",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Report all Table 1 & 2 fields, UTI, LEI, execution timestamp",
+                    "notes": "EMIR Refit: dual-sided reporting, both counterparties report"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Report action type 'MODI', update modified fields",
+                    "notes": "Lifecycle events include novations, compressions, amendments"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Report action type 'ETRM', termination date",
+                    "notes": "Includes early termination and maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily (T+1 for uncleared, quarterly for cleared)",
+                    "requiredAction": "Report mark-to-market or mark-to-model valuation",
+                    "notes": "Valuation methodology must be consistent"
+                },
+                {
+                    "event": "Collateral Update",
+                    "reportingDeadline": "Daily for uncleared swaps",
+                    "requiredAction": "Report initial margin, variation margin posted/received",
+                    "notes": "Required under EMIR margin rules (RTS 2016/2251)"
+                },
+                {
+                    "event": "Clearing",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Report CCP LEI, clearing timestamp, clearing member",
+                    "notes": "Original trade terminated, new trades with CCP created"
+                },
+                {
+                    "event": "Novation",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Terminate old contract, report new contract with new counterparty",
+                    "notes": "Common in portfolio transfers"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "Without delay",
+                    "requiredAction": "Report action type 'EROR', correct all affected fields",
+                    "notes": "Must be corrected as soon as error is identified"
+                }
+            ]
+        },
+        "HKMA": {
+            "jurisdiction": "Hong Kong - HKMA",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+2 by end of day (T+1 post-Sept 2025 Rewrite)",
+                    "requiredAction": "Report to HKTR, ISO 20022 XML format",
+                    "notes": "Reporting deadline reduced to T+1 under Phase 3 Rewrite"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+2 (T+1 post-Sept 2025)",
+                    "requiredAction": "Report lifecycle event with event type, updated fields",
+                    "notes": "Includes amendments, novations, compressions"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+2 (T+1 post-Sept 2025)",
+                    "requiredAction": "Report termination event, final valuation",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report mark-to-market value",
+                    "notes": "Required for outstanding positions"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "As soon as practicable",
+                    "requiredAction": "Submit corrected report",
+                    "notes": "Errors must be corrected promptly"
+                }
+            ]
+        },
+        "ASIC": {
+            "jurisdiction": "Australia - ASIC",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+2 by end of day",
+                    "requiredAction": "Report to ASIC-licensed TR, ISO 20022 XML",
+                    "notes": "Single-sided reporting (hierarchy determines reporter)"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+2",
+                    "requiredAction": "Report lifecycle event, updated terms",
+                    "notes": "Includes amendments, novations"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+2",
+                    "requiredAction": "Report termination event",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report current valuation",
+                    "notes": "Mark-to-market or mark-to-model"
+                },
+                {
+                    "event": "Position Reporting",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report outstanding positions",
+                    "notes": "Snapshot of all open derivatives"
+                }
+            ]
+        },
+        "MAS": {
+            "jurisdiction": "Singapore - MAS",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+2 by end of day",
+                    "requiredAction": "Report to MAS-approved TR, ISO 20022 XML, UTI/UPI mandatory",
+                    "notes": "Single-sided reporting based on hierarchy"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+2",
+                    "requiredAction": "Report lifecycle event type, modified fields",
+                    "notes": "Amendments, novations, compressions"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+2",
+                    "requiredAction": "Report termination, final settlement",
+                    "notes": "Includes early termination and maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report mark-to-market value",
+                    "notes": "Required for risk monitoring"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "As soon as practicable",
+                    "requiredAction": "Submit corrected report",
+                    "notes": "Errors must be rectified promptly"
+                }
+            ]
+        },
+        "JFSA": {
+            "jurisdiction": "Japan - JFSA",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "Dual-sided reporting, ISO 20022 XML, 139 fields",
+                    "notes": "Both counterparties must report"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+1",
+                    "requiredAction": "Report lifecycle event, updated terms",
+                    "notes": "Amendments, novations, compressions"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+1",
+                    "requiredAction": "Report termination event",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report current valuation",
+                    "notes": "Mark-to-market required"
+                },
+                {
+                    "event": "Collateral Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report margin posted/received",
+                    "notes": "Initial and variation margin"
+                }
+            ]
+        },
+        "OSC": {
+            "jurisdiction": "Canada - OSC/CSA",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+2 by end of day (T+1 post-July 2025 Rewrite)",
+                    "requiredAction": "Single-sided reporting, ISO 20022 XML, UTI/UPI mandatory",
+                    "notes": "Hierarchy determines reporting party"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+2 (T+1 post-July 2025)",
+                    "requiredAction": "Report lifecycle event, updated fields",
+                    "notes": "Amendments, novations"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+2 (T+1 post-July 2025)",
+                    "requiredAction": "Report termination event",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily",
+                    "requiredAction": "Report mark-to-market value",
+                    "notes": "Required for outstanding positions"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "As soon as practicable",
+                    "requiredAction": "Submit corrected report",
+                    "notes": "Errors must be corrected promptly"
+                }
+            ]
+        },
+        "FINMA": {
+            "jurisdiction": "Switzerland - FINMA/FMIA",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+1 by end of day",
+                    "requiredAction": "One-sided reporting (cascade determines), ISO 20022 XML",
+                    "notes": "Reporting obligation follows cascade hierarchy"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+1",
+                    "requiredAction": "Report lifecycle event, updated terms",
+                    "notes": "Amendments, novations, compressions"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+1",
+                    "requiredAction": "Report termination event",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Valuation Update",
+                    "reportingDeadline": "Daily (for non-small counterparties)",
+                    "requiredAction": "Report current valuation",
+                    "notes": "Small counterparties exempt from daily valuation"
+                },
+                {
+                    "event": "Error Correction",
+                    "reportingDeadline": "Without delay",
+                    "requiredAction": "Submit corrected report",
+                    "notes": "Errors must be rectified as soon as identified"
+                }
+            ]
+        },
+        "BOI": {
+            "jurisdiction": "Israel - Bank of Israel",
+            "events": [
+                {
+                    "event": "New Trade",
+                    "reportingDeadline": "T+1 daily + monthly summary",
+                    "requiredAction": "Report if ILS-denominated and notional ≥ $15M",
+                    "notes": "Unique: Israel reports FX spots if ILS involved"
+                },
+                {
+                    "event": "Modification",
+                    "reportingDeadline": "T+1 + monthly",
+                    "requiredAction": "Report updated terms",
+                    "notes": "Amendments, novations"
+                },
+                {
+                    "event": "Termination",
+                    "reportingDeadline": "T+1 + monthly",
+                    "requiredAction": "Report termination",
+                    "notes": "Early termination or maturity"
+                },
+                {
+                    "event": "Monthly Summary",
+                    "reportingDeadline": "Monthly by 15th of following month",
+                    "requiredAction": "Aggregate report of all ILS derivatives activity",
+                    "notes": "Comprehensive monthly reporting required"
+                }
+            ]
+        }
+    }
+}

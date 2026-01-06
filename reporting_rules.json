@@ -1,0 +1,484 @@
+{
+    "lastUpdated": "2025-12-31",
+    "jurisdictions": {
+        "CFTC": {
+            "name": "United States - CFTC",
+            "regulator": "Commodity Futures Trading Commission",
+            "framework": "Dodd-Frank Act",
+            "format": "FpML / ISO 20022 (Part 45)",
+            "reportingTypes": {
+                "part43": {
+                    "name": "Part 43 - Real-Time Public Reporting",
+                    "purpose": "Public dissemination of swap pricing data",
+                    "deadline": "As soon as technologically practicable",
+                    "notes": "Market transparency for price discovery"
+                },
+                "part45": {
+                    "name": "Part 45 - Regulatory Reporting",
+                    "purpose": "Swap Data Repository (SDR) reporting for regulatory oversight",
+                    "deadline": "Per SDR requirements",
+                    "notes": "Systemic risk monitoring"
+                }
+            },
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "T+2 settlement exempt (bona fide spot transactions)"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "exemptions": "Window Forwards exempt as of April 2025",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": false,
+                    "notes": "Exempt from swap definition (April 2025 clarification)"
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "notes": "Subject to Part 45 SDR reporting and business conduct rules",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                }
+            },
+            "references": [
+                "https://www.cftc.gov/LawRegulation/DoddFrankAct/index.htm",
+                "https://www.cftc.gov/LawRegulation/CommodityExchangeAct/index.htm"
+            ]
+        },
+        "ESMA": {
+            "name": "European Union - ESMA/MiFIR",
+            "regulator": "European Securities and Markets Authority",
+            "framework": "MiFID II / MiFIR RTS 22",
+            "reportingDeadline": "T+1 (next business day)",
+            "format": "ISO 20022 XML (EMIR Refit)",
+            "dataFields": "~65 fields",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Generally exempt unless traded on venue"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "ToTV or OTC per MiFIR Review (March 2024)",
+                    "identifiers": [
+                        "LEI",
+                        "ISIN/UPI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "Covered under Article 8a(2) - mandatory regardless of venue",
+                    "identifiers": [
+                        "LEI",
+                        "ISIN/UPI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "LEI",
+                        "ISIN/UPI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "notes": "Proposed new fields for exchange rates under consultation",
+                    "identifiers": [
+                        "LEI",
+                        "ISIN/UPI"
+                    ]
+                }
+            },
+            "recentChanges": "MiFIR Review (March 28, 2024) expanded OTC derivative reporting. ESMA consultation (Oct 2024) proposes amendments effective Sept 29, 2025.",
+            "references": [
+                "https://www.esma.europa.eu/policy-rules/mifid-ii-and-mifir",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0600"
+            ]
+        },
+        "HKMA": {
+            "name": "Hong Kong - HKMA",
+            "regulator": "Hong Kong Monetary Authority",
+            "framework": "OTC Derivatives Reporting Regime",
+            "reportingDeadline": "T+2 (two business days)",
+            "format": "ISO 20022 XML (Sept 2025)",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Physically-settled within T+2 exempt"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "Mandatory since Phase 2 (July 1, 2017)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "Mandatory since Phase 1 (July 10, 2015)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "exemptions": "Physically-settled FX swaps exempt from margin requirements (still reportable)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                }
+            },
+            "recentChanges": "HKMA Rewrite effective September 29, 2025 - ISO 20022 XML, UTI/UPI mandatory, expanded CDEs",
+            "references": [
+                "https://www.hkma.gov.hk/eng/regulatory-resources/regulatory-guides/otc-derivatives-regulatory-regime/",
+                "https://www.hktr.com/"
+            ]
+        },
+        "ASIC": {
+            "name": "Australia - ASIC",
+            "regulator": "Australian Securities and Investments Commission",
+            "framework": "Derivative Transaction Rules (Reporting) 2024",
+            "reportingDeadline": "T+2 (two business days)",
+            "format": "ISO 20022 XML (Oct 2024)",
+            "threshold": "AUD $5 billion gross notional position",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Spot FX (T+3 or less) generally exempt"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "Lifecycle reporting required (Oct 2024)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "Lifecycle reporting required",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "notes": "ISO 20022 XML format mandatory (Oct 2024)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                }
+            },
+            "recentChanges": "Oct 21, 2024 - New rules with lifecycle reporting, T+2 deadline, removal of delegated reporting safe harbour. Oct 20, 2025 - Nexus derivative test becomes default.",
+            "references": [
+                "https://asic.gov.au/regulatory-resources/markets/otc-derivatives/derivative-transaction-reporting/",
+                "https://download.asic.gov.au/media/5735309/rg251-published-30-september-2024.pdf"
+            ]
+        },
+        "BOI": {
+            "name": "Israel - Bank of Israel",
+            "regulator": "Bank of Israel",
+            "framework": "Order (Information Regarding Transactions in Foreign Currency Derivatives) 5776-2016",
+            "format": "Proprietary / Excel / XML",
+            "reportingDeadline": {
+                "daily": "T+1 (next trading day)",
+                "monthly": "End of month + 1 trading day"
+            },
+            "threshold": "USD $15 million average daily volume (preceding 12 months)",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": true,
+                    "notes": "UNIQUE: Israel reports FX spots involving ILS",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "Must involve ILS as one currency",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "Must involve ILS as one currency",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward if ILS-denominated",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "notes": "Must involve ILS as one currency",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                }
+            },
+            "reportingEntities": "Non-Israeli residents, financial intermediaries (banks, portfolio managers, TASE members)",
+            "references": [
+                "https://www.boi.org.il/en/markets/foreign-exchange-and-capital-markets/derivatives-reporting/",
+                "https://www.boi.org.il/en/legislation/orders-and-directives/"
+            ]
+        },
+        "MAS": {
+            "name": "Singapore - MAS",
+            "regulator": "Monetary Authority of Singapore",
+            "framework": "Securities and Futures Act Part 6A / SF(RDC)R 2013",
+            "reportingDeadline": "T+2 (two business days)",
+            "format": "ISO 20022 XML (Oct 2024)",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Settled within T+2 by actual delivery exempt"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "ISO 20022 XML format (Oct 2024)",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "Specified derivatives contract",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "notes": "Report as TWO distinct contracts linked by 'FX Swap Link ID'",
+                    "identifiers": [
+                        "UTI",
+                        "UPI",
+                        "LEI",
+                        "FX Swap Link ID"
+                    ]
+                }
+            },
+            "recentChanges": "Oct 21, 2024 - UTI/UPI mandatory, ISO 20022 XML, re-reporting of contracts maturing after April 21, 2025",
+            "references": [
+                "https://www.mas.gov.sg/regulation/securities-futures-and-fund-management/otc-derivatives",
+                "https://sso.agc.gov.sg/SL/SFA2001-S76-2013"
+            ]
+        },
+        "OSC": {
+            "name": "Canada - OSC/CSA",
+            "regulator": "Ontario Securities Commission / Canadian Securities Administrators",
+            "framework": "OSC Rule 91-507 Trade Repositories and Derivatives Data Reporting",
+            "reportingDeadline": "Single-sided reporting",
+            "format": "FpML / ISO 20022",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Intent to take delivery within T+2 exempt"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "Mandatory since Oct 31, 2014",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "identifiers": [
+                        "LEI"
+                    ]
+                }
+            },
+            "recentChanges": "Canada Rewrite effective July 25, 2025 - UTI/UPI mandatory, collateral reporting, expanded obligations to all participants",
+            "references": [
+                "https://www.osc.ca/en/securities-law/instruments-rules-policies/9/91-507",
+                "https://www.securities-administrators.ca/derivatives/"
+            ]
+        },
+        "JFSA": {
+            "name": "Japan - JFSA",
+            "regulator": "Japan Financial Services Agency",
+            "framework": "Financial Instruments and Exchange Act",
+            "reportingDeadline": "T+1 (next working day) - Daily",
+            "format": "ISO 20022 XML (April 2024)",
+            "dataFields": "139 fields",
+            "reportingSides": "Dual-sided",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Physically-settled FX spot exempt",
+                    "exemptions": "Certain physically-settled FX transactions"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "notes": "ISO 20022 XML (April 2024)",
+                    "identifiers": [
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "notes": "All OTC FX derivatives covered",
+                    "identifiers": [
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "UPI",
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "exemptions": "Physically-settled FX swaps may be exempt",
+                    "identifiers": [
+                        "UPI",
+                        "LEI"
+                    ]
+                }
+            },
+            "recentChanges": "April 1, 2024 - Major rewrite: T+1 daily (from weekly), 139 fields, ISO 20022 XML, trade repository mandatory (DDRL). UPI reporting by April 7, 2025.",
+            "references": [
+                "https://www.fsa.go.jp/en/",
+                "https://www.dtcc.com/clearing-services/global-trade-repository-services/dtcc-derivatives-repository-japan"
+            ]
+        },
+        "FINMA": {
+            "name": "Switzerland - FINMA",
+            "regulator": "Swiss Financial Market Supervisory Authority",
+            "framework": "Financial Market Infrastructure Act (FMIA/FinfraG)",
+            "reportingDeadline": "T+1 (next working day)",
+            "reportingSides": "One-sided (reporting cascade)",
+            "products": {
+                "FX_SPOT": {
+                    "reportable": false,
+                    "notes": "Generally exempt"
+                },
+                "FX_FORWARD": {
+                    "reportable": true,
+                    "exemptions": "Physically-settled FX forwards exempt from margin (still reportable)",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "NDF": {
+                    "reportable": true,
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "WINDOW_FORWARD": {
+                    "reportable": true,
+                    "notes": "Treated as FX Forward",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                },
+                "FX_SWAP": {
+                    "reportable": true,
+                    "exemptions": "Physically-settled FX swaps exempt from margin (still reportable)",
+                    "notes": "Daily valuation reporting required (except small counterparties)",
+                    "identifiers": [
+                        "LEI"
+                    ]
+                }
+            },
+            "reportingCascade": "1) CCP if cleared, 2) FC if FC vs NFC, 3) Non-small if vs small, 4) Seller if same category",
+            "exemptions": "NFC- vs NFC- transactions exempt",
+            "references": [
+                "https://www.finma.ch/en/supervision/subject-areas/derivatives/",
+                "https://www.admin.ch/opc/en/classified-compilation/20141779/index.html"
+            ]
+        }
+    },
+    "productDefinitions": {
+        "FX_SPOT": "Foreign exchange transaction with settlement within T+2 (or customary spot window)",
+        "FX_FORWARD": "Agreement to exchange currencies at a future date at a predetermined rate",
+        "NDF": "Non-Deliverable Forward - cash-settled FX forward (no physical delivery)",
+        "WINDOW_FORWARD": "FX forward with flexible settlement date within a specified window",
+        "FX_SWAP": "Simultaneous purchase and sale of currencies with different value dates"
+    }
+}

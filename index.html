@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Post-Trade Reporting Rules</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                <div class="logo-text">
+                    <h1>TradeRules</h1>
+                    <p>Global Reporting Lookup</p>
+                </div>
+            </div>
+
+
+            <div class="nav-section-title">Overview</div>
+            <ul class="nav-links">
+                <li class="active" data-tab="map">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span>Jurisdiction Map</span>
+                </li>
+            </ul>
+
+            <div class="nav-section-title">Core Reference</div>
+            <ul class="nav-links">
+                <li data-tab="rules">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Jurisdiction Rules</span>
+                </li>
+                <li data-tab="responsibility">
+                    <i class="fa-solid fa-users-viewfinder"></i>
+                    <span>Who Reports?</span>
+                </li>
+                <li data-tab="attributes">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span>Reportable Fields</span>
+                </li>
+                <li data-tab="events">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Reportable Events</span>
+                </li>
+            </ul>
+
+            <div class="nav-section-title">Knowledge Center</div>
+            <ul class="nav-links">
+                <li data-tab="definitions">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Definitions</span>
+                </li>
+            </ul>
+
+            <div class="nav-section-title">Trade Analysis</div>
+            <ul class="nav-links">
+                <li data-tab="exemptions">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Exemptions</span>
+                </li>
+                <li data-tab="products">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Short-Dated & NDFs</span>
+                </li>
+                <li data-tab="allocations">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Blocks & Allocations</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-bar">
+                <div class="context-filters">
+                    <!-- Jurisdiction Multi-Select -->
+                    <div class="filter-group">
+                        <label><i class="fa-solid fa-filter"></i> Jurisdiction</label>
+                        <div class="multi-select-wrapper" id="jurisdictionMultiSelect">
+                            <div class="multi-select-trigger">
+                                <span class="multi-select-label">All Jurisdictions</span>
+                                <i class="fa-solid fa-chevron-down multi-select-arrow"></i>
+                            </div>
+                            <div class="multi-select-dropdown">
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-CFTC" value="CFTC">
+                                    <label for="jur-CFTC">CFTC (USA)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-ESMA" value="ESMA">
+                                    <label for="jur-ESMA">ESMA (EU)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-HKMA" value="HKMA">
+                                    <label for="jur-HKMA">HKMA (Hong Kong)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-ASIC" value="ASIC">
+                                    <label for="jur-ASIC">ASIC (Australia)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-MAS" value="MAS">
+                                    <label for="jur-MAS">MAS (Singapore)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-JFSA" value="JFSA">
+                                    <label for="jur-JFSA">JFSA (Japan)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-OSC" value="OSC">
+                                    <label for="jur-OSC">OSC (Canada)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-FINMA" value="FINMA">
+                                    <label for="jur-FINMA">FINMA (Switzerland)</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="jur-BOI" value="BOI">
+                                    <label for="jur-BOI">BOI (Israel)</label>
+                                </div>
+                                <div class="multi-select-actions">
+                                    <button class="multi-select-btn select-all" data-target="jurisdiction">Select
+                                        All</button>
+                                    <button class="multi-select-btn clear-all" data-target="jurisdiction">Clear
+                                        All</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Multi-Select -->
+                    <div class="filter-group">
+                        <label><i class="fa-solid fa-chart-line"></i> Product</label>
+                        <div class="multi-select-wrapper" id="productMultiSelect">
+                            <div class="multi-select-trigger">
+                                <span class="multi-select-label">All Products</span>
+                                <i class="fa-solid fa-chevron-down multi-select-arrow"></i>
+                            </div>
+                            <div class="multi-select-dropdown">
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-FX_SPOT" value="FX_SPOT">
+                                    <label for="prod-FX_SPOT">FX Spot</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-FX_SWAP" value="FX_SWAP">
+                                    <label for="prod-FX_SWAP">FX Swap</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-FX_FORWARD" value="FX_FORWARD">
+                                    <label for="prod-FX_FORWARD">FX Forward</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-NDF" value="NDF">
+                                    <label for="prod-NDF">NDF</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-IRS" value="IRS">
+                                    <label for="prod-IRS">Interest Rate Swap</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-CDS" value="CDS">
+                                    <label for="prod-CDS">Credit Default Swap</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-EQUITY_SWAP" value="EQUITY_SWAP">
+                                    <label for="prod-EQUITY_SWAP">Equity Swap</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-COMMODITY_SWAP" value="COMMODITY_SWAP">
+                                    <label for="prod-COMMODITY_SWAP">Commodity Swap</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-TOM_NEXT" value="TOM_NEXT">
+                                    <label for="prod-TOM_NEXT">Tom-Next</label>
+                                </div>
+                                <div class="multi-select-option">
+                                    <input type="checkbox" id="prod-OVERNIGHT_SWAP" value="OVERNIGHT_SWAP">
+                                    <label for="prod-OVERNIGHT_SWAP">Overnight Swap</label>
+                                </div>
+                                <div class="multi-select-actions">
+                                    <button class="multi-select-btn select-all" data-target="product">Select
+                                        All</button>
+                                    <button class="multi-select-btn clear-all" data-target="product">Clear All</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group search-group">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="globalSearch"
+                            placeholder="Search (Rules, Fields, Products, Responsibility)...">
+                    </div>
+                </div>
+
+                <!-- Active Selections Display -->
+                <div class="active-filters-bar" id="activeFiltersBar" style="display:none;">
+                    <div class="active-filters-list" id="activeFiltersList"></div>
+                </div>
+            </header>
+
+            <div id="contentLoading" class="hidden">
+                <div class="spinner"></div>
+                <p>Loading Regulatory Data...</p>
+            </div>
+
+            <div id="contentArea" class="content-scroll">
+                <!-- views will be injected here -->
+                <div class="dashboard-welcome">
+                    <h2>Select a module to begin</h2>
+                    <p>Comprehensive repository for OTC derivatives reporting requirements.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

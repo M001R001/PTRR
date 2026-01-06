@@ -1,0 +1,382 @@
+{
+    "lastUpdated": "2025-12-31",
+    "description": "Non-Reportable Trades and Reporting Exemptions by Jurisdiction",
+    "tradeTypeDefinitions": {
+        "INTRA_ENTITY": {
+            "name": "Intra-Entity (Intra-Group) Trades",
+            "description": "Derivatives executed between entities within the same corporate group/consolidation",
+            "example": "Parent company executes FX forward with its wholly-owned subsidiary",
+            "keyDistinction": "Both counterparties are part of same legal entity or consolidated group"
+        },
+        "INTER_ENTITY": {
+            "name": "Inter-Entity Trades",
+            "description": "Derivatives executed between separate, unrelated legal entities",
+            "example": "Bank A executes FX swap with Bank B (unrelated institutions)",
+            "keyDistinction": "Counterparties are independent entities - ALWAYS REPORTABLE"
+        },
+        "BACK_TO_BACK": {
+            "name": "Back-to-Back Trades",
+            "description": "Offsetting derivative positions where dealer executes mirror trades with different counterparties",
+            "example": "Dealer buys USD/EUR forward from Client A, immediately sells identical USD/EUR forward to Client B",
+            "keyDistinction": "Each leg is a separate legal contract - BOTH LEGS REPORTABLE"
+        },
+        "SPLIT_TRADE": {
+            "name": "Split Trades",
+            "description": "Single economic transaction divided into multiple legal contracts",
+            "example": "$10M notional FX forward split into two $5M contracts for operational reasons",
+            "keyDistinction": "Each contract is reportable separately with same economic terms"
+        },
+        "INTERNAL_BOOKING": {
+            "name": "Internal Booking Transfers",
+            "description": "Risk transfers between desks/books within same legal entity for internal risk management",
+            "example": "Transfer of FX position from London desk to New York desk within same bank",
+            "keyDistinction": "No external counterparty - generally NOT reportable"
+        }
+    },
+    "exemptionsByJurisdiction": {
+        "CFTC": {
+            "jurisdiction": "United States - CFTC",
+            "exemptions": [
+                {
+                    "exemptionType": "Inter-Affiliate Swaps - Reporting Relief",
+                    "applicability": "Swaps between majority-owned affiliates",
+                    "conditions": [
+                        "Neither counterparty is registered as Swap Dealer (SD) or Major Swap Participant (MSP)",
+                        "Swap not executed on trading facility (SEF/DCM)",
+                        "All outward-facing swaps (with unaffiliated parties) must still be reported to SDR",
+                        "Affiliated counterparties must maintain records of intra-group swaps"
+                    ],
+                    "reportingRequirement": "NO-ACTION RELIEF from Part 45 reporting",
+                    "notes": "Part 43 real-time public reporting: Swaps between wholly-owned affiliates not considered 'at arm's length' and exempt from public dissemination",
+                    "reference": "CFTC No-Action Letters"
+                },
+                {
+                    "exemptionType": "Inter-Affiliate Swaps - Clearing Exemption",
+                    "applicability": "Swaps between majority-owned affiliates",
+                    "conditions": [
+                        "Counterparties are majority-owned affiliates",
+                        "Financial statements included in same consolidated statements",
+                        "Both counterparties elect not to clear",
+                        "Terms formally documented in swap trading relationship document"
+                    ],
+                    "reportingRequirement": "MUST STILL REPORT to SDR (indicating clearing exemption elected)",
+                    "notes": "Clearing exempt but NOT reporting exempt",
+                    "reference": "CFTC Final Rule - Inter-Affiliate Clearing Exemption"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting swaps with different counterparties",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE",
+                    "notes": "Each leg is separate legal contract and must be reported independently"
+                },
+                {
+                    "exemptionType": "Internal Booking Transfers",
+                    "applicability": "Risk transfers within same legal entity",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "No external counterparty, purely internal risk management"
+                }
+            ]
+        },
+        "ESMA": {
+            "jurisdiction": "European Union - ESMA/EMIR",
+            "exemptions": [
+                {
+                    "exemptionType": "Intra-Group Transactions - Reporting Exemption",
+                    "applicability": "Derivatives between entities in same consolidation",
+                    "conditions": [
+                        "Both counterparties included in same full consolidation",
+                        "Both counterparties subject to appropriate centralized risk evaluation, measurement, and control procedures",
+                        "Parent undertaking of group is NOT a financial counterparty (NFC parent required)",
+                        "Competent authorities notified and have not objected within 3 months"
+                    ],
+                    "reportingRequirement": "EXEMPT from EMIR reporting",
+                    "notes": "EMIR REFIT (Regulation 2019/834) - Exemption primarily for NFC groups. May not apply if parent in third country.",
+                    "reference": "EMIR Article 3, EMIR REFIT"
+                },
+                {
+                    "exemptionType": "Intra-Group Transactions - Clearing & Margin Exemption",
+                    "applicability": "Derivatives between entities in same group",
+                    "conditions": [
+                        "Similar to reporting exemption conditions",
+                        "EMIR III (Regulation 2024/2987) changed third-country rules from equivalence to blacklist criterion"
+                    ],
+                    "reportingRequirement": "MUST STILL REPORT if reporting exemption not granted",
+                    "notes": "Clearing/margin exempt but may still require reporting",
+                    "reference": "EMIR Article 4, EMIR III"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives with different counterparties",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE (dual-sided)",
+                    "notes": "EMIR requires both counterparties to report each leg"
+                },
+                {
+                    "exemptionType": "Internal Risk Transfers",
+                    "applicability": "Transfers within same legal entity",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "No separate legal counterparty"
+                }
+            ]
+        },
+        "HKMA": {
+            "jurisdiction": "Hong Kong - HKMA",
+            "exemptions": [
+                {
+                    "exemptionType": "Physically-Settled FX Forwards/Swaps",
+                    "applicability": "FX forwards and swaps with physical delivery",
+                    "reportingRequirement": "REPORTABLE (but exempt from margin requirements)",
+                    "notes": "Reporting still required despite margin exemption"
+                },
+                {
+                    "exemptionType": "Excluded Currency Contracts",
+                    "applicability": "Specific contracts defined as excluded",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "Narrow exemption for specific contract types"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE",
+                    "notes": "Two-sided reporting obligation"
+                }
+            ]
+        },
+        "ASIC": {
+            "jurisdiction": "Australia - ASIC",
+            "exemptions": [
+                {
+                    "exemptionType": "Small-Scale Buy-Side Entities",
+                    "applicability": "Entities below AUD $5 billion gross notional threshold",
+                    "reportingRequirement": "SINGLE-SIDED REPORTING (counterparty reports)",
+                    "notes": "Entity below threshold not required to report if counterparty above threshold reports"
+                },
+                {
+                    "exemptionType": "FX Spot (T+3 or less)",
+                    "applicability": "FX contracts settled within 3 business days",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "Excluded by Corporations Regulations"
+                },
+                {
+                    "exemptionType": "NFC- vs NFC- Transactions",
+                    "applicability": "Two small non-financial counterparties",
+                    "reportingRequirement": "EXEMPT (from Oct 2025 nexus derivative rules)",
+                    "notes": "Both parties must be below threshold"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE",
+                    "notes": "Each leg is separate reportable transaction"
+                }
+            ]
+        },
+        "BOI": {
+            "jurisdiction": "Israel - Bank of Israel",
+            "exemptions": [
+                {
+                    "exemptionType": "Below Threshold Entities",
+                    "applicability": "Entities below USD $15 million average daily volume (12-month period)",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "Threshold calculated on 250-day year basis"
+                },
+                {
+                    "exemptionType": "Non-ILS Transactions",
+                    "applicability": "FX derivatives NOT involving Israeli Shekel",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "UNIQUE: Israel only requires reporting if ILS is one of the currencies"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting FX derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE (if ILS-denominated)",
+                    "notes": "Each leg reported separately in daily/monthly reports"
+                }
+            ]
+        },
+        "MAS": {
+            "jurisdiction": "Singapore - MAS",
+            "exemptions": [
+                {
+                    "exemptionType": "FX Spot (T+2 Physical Delivery)",
+                    "applicability": "FX settled by actual delivery within 2 business days",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "Standard spot FX exemption"
+                },
+                {
+                    "exemptionType": "Exchange-Traded Derivatives",
+                    "applicability": "Derivatives traded on recognized exchanges",
+                    "reportingRequirement": "NOT REPORTABLE (exchange reports)",
+                    "notes": "Covered by exchange reporting"
+                },
+                {
+                    "exemptionType": "Retail Client Transactions",
+                    "applicability": "Derivatives with non-accredited/non-institutional investors",
+                    "reportingRequirement": "EXEMPT",
+                    "notes": "CMSL holder vs retail client transactions exempt"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE",
+                    "notes": "Two-sided reporting; use Package Identifier to link if part of strategy"
+                }
+            ]
+        },
+        "OSC": {
+            "jurisdiction": "Canada - OSC/CSA",
+            "exemptions": [
+                {
+                    "exemptionType": "FX Spot (Intent to Deliver T+2)",
+                    "applicability": "FX with intent to take delivery within T+2",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "Standard spot exemption"
+                },
+                {
+                    "exemptionType": "Below Threshold Entities",
+                    "applicability": "Entities below reporting thresholds (varies by province)",
+                    "reportingRequirement": "SINGLE-SIDED (counterparty reports)",
+                    "notes": "Canada uses single-sided reporting hierarchy"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE (single-sided per leg)",
+                    "notes": "Reporting hierarchy determines which party reports each leg"
+                }
+            ]
+        },
+        "JFSA": {
+            "jurisdiction": "Japan - JFSA",
+            "exemptions": [
+                {
+                    "exemptionType": "Physically-Settled FX Spot/Forward/Swap",
+                    "applicability": "Certain physically-settled FX transactions",
+                    "reportingRequirement": "MAY BE EXEMPT",
+                    "notes": "Specific exemptions for physical settlement, verify with JFSA guidance"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "BOTH LEGS REPORTABLE (dual-sided)",
+                    "notes": "JFSA requires dual-sided reporting - both counterparties report each leg"
+                },
+                {
+                    "exemptionType": "Internal Transfers",
+                    "applicability": "Risk transfers within same legal entity",
+                    "reportingRequirement": "NOT REPORTABLE",
+                    "notes": "No external counterparty"
+                }
+            ]
+        },
+        "FINMA": {
+            "jurisdiction": "Switzerland - FINMA/FMIA",
+            "exemptions": [
+                {
+                    "exemptionType": "NFC- vs NFC- Transactions",
+                    "applicability": "Two small non-financial counterparties",
+                    "reportingRequirement": "EXEMPT",
+                    "notes": "Both parties must be classified as NFC- (small)"
+                },
+                {
+                    "exemptionType": "Physically-Settled FX Forwards/Swaps",
+                    "applicability": "FX forwards and swaps with physical delivery",
+                    "reportingRequirement": "REPORTABLE (but exempt from margin)",
+                    "notes": "Reporting required, margin exemption only"
+                },
+                {
+                    "exemptionType": "Back-to-Back Trades",
+                    "applicability": "Offsetting derivatives",
+                    "reportingRequirement": "ONE LEG REPORTABLE (one-sided)",
+                    "notes": "Reporting cascade determines which party reports; other leg not reported by counterparty"
+                },
+                {
+                    "exemptionType": "Small Counterparty Valuation",
+                    "applicability": "Trades with NFC- or FC- counterparties",
+                    "reportingRequirement": "REPORTABLE (but daily valuation exempt)",
+                    "notes": "Reporting required, valuation frequency exemption only"
+                }
+            ]
+        }
+    },
+    "commonExemptionPatterns": {
+        "INTRA_ENTITY_SUMMARY": {
+            "generalRule": "Inter-entity trades (between unrelated parties) are ALWAYS reportable. Intra-entity trades (within same group) MAY be exempt in some jurisdictions.",
+            "jurisdictionsWithExemption": [
+                "ESMA/EMIR (NFC parent groups)",
+                "CFTC (no-action relief for non-SD/MSP affiliates)"
+            ],
+            "jurisdictionsWithoutExemption": [
+                "HKMA",
+                "ASIC",
+                "MAS",
+                "OSC",
+                "JFSA",
+                "FINMA",
+                "Israel"
+            ],
+            "keyTakeaway": "Most jurisdictions still require reporting of intra-group trades. EMIR and CFTC offer limited exemptions under strict conditions."
+        },
+        "BACK_TO_BACK_SUMMARY": {
+            "generalRule": "Back-to-back trades are REPORTABLE in ALL jurisdictions because each leg is a separate legal contract.",
+            "reportingApproach": {
+                "dualSided": [
+                    "ESMA/EMIR",
+                    "HKMA",
+                    "JFSA"
+                ],
+                "singleSided": [
+                    "CFTC",
+                    "ASIC",
+                    "MAS",
+                    "OSC",
+                    "FINMA"
+                ],
+                "hybrid": [
+                    "Israel (daily + monthly)"
+                ]
+            },
+            "keyTakeaway": "Dealers must report BOTH legs of back-to-back trades. Use UTI/Package ID to link related transactions where supported."
+        },
+        "SPOT_FX_SUMMARY": {
+            "generalRule": "FX Spot transactions (T+2 or less with physical delivery) are generally NOT reportable.",
+            "exception": "Israel - Reports FX spots if ILS-denominated",
+            "jurisdictionsExempt": [
+                "CFTC",
+                "ESMA",
+                "HKMA",
+                "ASIC",
+                "MAS",
+                "OSC",
+                "JFSA",
+                "FINMA"
+            ],
+            "keyTakeaway": "Standard spot FX exemption across most jurisdictions, except Israel's unique ILS requirement."
+        },
+        "THRESHOLD_EXEMPTIONS": {
+            "jurisdictionsWithThresholds": {
+                "ASIC": "AUD $5 billion gross notional",
+                "Israel": "USD $15 million average daily (12 months)",
+                "OSC": "Varies by province",
+                "FINMA": "NFC-/FC- classification (small counterparties)"
+            },
+            "keyTakeaway": "Entities below thresholds may be exempt or qualify for single-sided reporting (counterparty reports)."
+        }
+    },
+    "practicalGuidance": {
+        "determiningReportability": [
+            "1. Identify jurisdiction(s): Where are counterparties located? Which regulators have jurisdiction?",
+            "2. Classify trade type: Inter-entity vs intra-entity? Back-to-back? Spot vs derivative?",
+            "3. Check product type: FX Spot, Forward, NDF, Swap? Physically-settled?",
+            "4. Verify thresholds: Does entity exceed gross notional/volume thresholds?",
+            "5. Review exemptions: Does trade qualify for intra-group, clearing, or other exemption?",
+            "6. Determine reporting side: Dual-sided (both report) or single-sided (hierarchy determines)?",
+            "7. Notify if required: Some exemptions require advance notification to regulators (e.g., EMIR intra-group)"
+        ],
+        "commonMisconceptions": [
+            "MYTH: Back-to-back trades are not reportable because they offset. REALITY: Each leg is a separate contract and MUST be reported.",
+            "MYTH: Intra-group trades are never reportable. REALITY: Only exempt in EMIR (NFC groups) and CFTC (limited no-action relief). Most jurisdictions require reporting.",
+            "MYTH: If one leg of back-to-back is reported, the other is covered. REALITY: Both legs must be reported independently (or by designated counterparty in single-sided regimes).",
+            "MYTH: Clearing exemption = reporting exemption. REALITY: Clearing and reporting are separate obligations. Clearing-exempt trades often still require reporting."
+        ]
+    }
+}
